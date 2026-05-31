@@ -1,4 +1,4 @@
-# Capture Engine · V22
+# Capture Engine · V23
 
 > Uma ferramenta para capturar, organizar e exportar screenshots e documentos — funciona 100% offline, sem instalar nada, sem internet, sem servidores. Abre no browser como qualquer página web.
 
@@ -28,7 +28,7 @@ O Capture Engine é **um único arquivo HTML** que funciona como uma aplicação
 
 Tudo o que você captura (screenshots, documentos, textos) fica guardado localmente no browser do seu computador. Quando exporta, o PDF ou ZIP é gerado diretamente no browser, em memória, sem sair do seu dispositivo.
 
-**Em termos simples:** é uma pasta inteligente que vive num único arquivo. Você abre, cola ou arrasta arquivos, organiza, anota, e exporta — tudo sem internet.
+**Em termos simples:** funciona como uma pasta que vive dentro de um único arquivo. Você abre, cola ou arrasta arquivos, organiza, anota e exporta — tudo sem internet.
 
 ### Casos de uso
 
@@ -37,18 +37,18 @@ Tudo o que você captura (screenshots, documentos, textos) fica guardado localme
 | Suporte técnico | Junta screenshots de erros, logs e configurações num único PDF para o ticket |
 | Área jurídica | Compila documentos e evidências antes de os enviar ao advogado |
 | Uso pessoal | Agrupa prints para submeter num portal, chamado ou formulário |
-| Ambientes restritos (banco, governo, saúde) | Funciona sem internet, sem CDN, sem registo de dados externos |
+| Ambientes restritos (banco, governo, saúde) | Funciona sem internet, sem CDN, sem registro de dados externos |
 | Auditoria e conformidade | Evidências documentadas e exportadas sem sair do dispositivo |
 
-> **⚠️ Importante — os seus dados não ficam guardados para sempre (e isto é de propósito):** Por privacidade, o Capture Engine **apaga sozinho** qualquer sessão que fique mais de 48 horas sem ser usada, e **não guarda cópias de segurança automáticas**. Para conservar um trabalho, tem de o **exportar** (botão **PDF** ou **ZIP**) e guardar o ficheiro você mesmo. Fechar o programa não chega; só o que exportar fica garantido.
+> **⚠️ Importante — os seus dados não ficam guardados para sempre (e isto é de propósito):** Por privacidade, o Capture Engine **apaga sozinho** qualquer sessão que fique mais de 48 horas sem ser usada, e **não guarda cópias de segurança automáticas**. Para conservar um trabalho, tem de o **exportar** (botão **PDF** ou **ZIP**) e guardar o arquivo você mesmo. Fechar o programa não chega; só o que exportar fica garantido.
 
 ---
 
 ## 2. Para quem é
 
-O Capture Engine tem **três tipos de utilizadores** com responsabilidades diferentes:
+O Capture Engine tem **três tipos de usuários** com responsabilidades diferentes:
 
-### Utilizador Final
+### Usuário Final
 Usa a ferramenta para capturar, organizar e exportar. Não precisa de saber que existe um modo administrador. Recebe o arquivo `capture-engine.html` já configurado e pronto a usar.
 
 **O que consegue fazer:** capturar imagens e documentos, anotar imagens, reordenar, exportar PDF ou ZIP.
@@ -56,26 +56,26 @@ Usa a ferramenta para capturar, organizar e exportar. Não precisa de saber que 
 **O que não consegue fazer:** alterar cores, títulos, ou configurações da ferramenta.
 
 ### Administrador
-Configura a ferramenta para a sua organização — personaliza o nome, cores, campos e rodapé — e depois distribui a versão configurada aos utilizadores finais.
+Configura a ferramenta para a sua organização — personaliza o nome, cores, campos e rodapé — e depois distribui a versão configurada aos usuários finais.
 
-**O que consegue fazer:** tudo o que o utilizador final consegue, mais acesso ao painel Visual Builder (via 6 cliques no logo).
+**O que consegue fazer:** tudo o que o usuário final consegue, mais acesso ao painel Visual Builder (via 6 cliques no logo).
 
 **O que não consegue fazer:** alterar o código-fonte diretamente.
 
 ### Desenvolvedor / Agente IA
-Edita o código-fonte do `capture-engine.html` para adicionar funcionalidades, corrigir bugs ou adaptar o motor a novos requisitos. Leia o documento `agents.md` antes de qualquer modificação.
+Edita o código-fonte do `capture-engine.html` para adicionar funcionalidades, corrigir bugs ou adaptar o motor a novos requisitos. **Leia o documento `agents.md` antes de qualquer modificação** — contém as regras absolutas, referência de funções, schema da base de dados, checklist de validação e protocolo de version bump.
 
 ---
 
 ## 3. Conceitos fundamentais
 
-Esta secção explica os termos técnicos usados em toda a documentação. Se encontrar um termo desconhecido, procure aqui primeiro.
+Esta seção explica os termos técnicos usados em toda a documentação. Se encontrar um termo desconhecido, procure aqui primeiro.
 
 ### Quine
 Um **Quine** é um programa capaz de produzir uma cópia exata de si próprio como output. O Capture Engine usa este conceito: ao fazer Export, o arquivo lê o seu próprio código-fonte, aplica as configurações atuais, e gera um novo arquivo HTML idêntico — mas com os tokens personalizados. Isto permite ao administrador distribuir versões configuradas sem precisar de servidores ou ferramentas externas.
 
 ### IndexedDB
-**IndexedDB** é uma base de dados embutida no browser, semelhante a um disco local dentro do browser. O Capture Engine usa-a para guardar sessões, imagens e documentos automaticamente — sem servidor, sem ficheiros externos. Os dados persistem enquanto o utilizador não limpar os dados do browser.
+**IndexedDB** é uma base de dados embutida no browser, semelhante a um disco local dentro do browser. O Capture Engine usa-a para guardar sessões, imagens e documentos automaticamente — sem servidor, sem arquivos externos. Os dados persistem enquanto o usuário não limpar os dados do browser.
 
 **Importante:** Os dados do Capture Engine estão ligados ao browser e ao computador onde foram criados. Se limpar o histórico/cache do browser, os dados são apagados.
 
@@ -91,28 +91,28 @@ O **Visual Builder** é o painel de configuração do administrador. É ativado 
 ### Export Admin / Export User
 Dois perfis de exportação do Quine Engine:
 - **Export Admin** — gera uma cópia com todas as capacidades de administração. Outros admins podem reconfigurar e re-exportar.
-- **Export User** — gera uma cópia limpa, sem painel de administração. Utilizadores finais recebem uma ferramenta focada apenas em capturar e exportar.
+- **Export User** — gera uma cópia limpa, sem painel de administração. Usuários finais recebem uma ferramenta focada apenas em capturar e exportar.
 
-> **⚠️ AVISO CRÍTICO — Exportar não é fazer backup de dados:** O ficheiro HTML gerado pelo Export contém **apenas a configuração** e o código da ferramenta. As imagens, documentos e histórico de sessões **não são exportados no HTML** — estes ficam permanentemente guardados no IndexedDB do browser.
+> **⚠️ AVISO CRÍTICO — Exportar não é fazer backup de dados:** O arquivo HTML gerado pelo Export contém **apenas a configuração** e o código da ferramenta. As imagens, documentos e histórico de sessões **não são exportados no HTML** — estes ficam permanentemente guardados no IndexedDB do browser.
 
 ### Diagnóstico de Export
 
-Se suspeitar que as configurações não foram aplicadas no ficheiro exportado, pode verificar manualmente:
-1. Abra o ficheiro HTML exportado num editor de texto simples (Notepad, TextEdit).
+Se suspeitar que as configurações não foram aplicadas no arquivo exportado, pode verificar manualmente:
+1. Abra o arquivo HTML exportado num editor de texto simples (Notepad, TextEdit).
 2. Procure por `const TOKEN_MAIN_COLOR`.
-3. Verifique se o valor corresponde à cor que escolheu no Visual Builder. Se ainda mostrar o valor predefinido, pode haver uma falha no formato interno do token ou os marcadores de proteção não estão íntegros.
+3. Verifique se o valor corresponde à cor que escolheu no Visual Builder. Se ainda mostrar o valor padrão, pode haver uma falha no formato interno do token ou os marcadores de proteção não estão íntegros.
 
 ### Funcionamento 100% Offline
 Um sistema isolado (offline) é aquele sem acesso à internet — comum em bancos, hospitais e organismos governamentais. O Capture Engine foi desenhado especificamente para funcionar nestes ambientes: zero dependências externas.
 
 ### XSS (Cross-Site Scripting)
-**XSS** é um tipo de ataque onde código malicioso é injetado numa página web. O Capture Engine sanitiza (limpa) todos os dados inseridos pelo utilizador antes de os apresentar, impedindo este tipo de ataque.
+**XSS** é um tipo de ataque onde código malicioso é injetado numa página web. O Capture Engine sanitiza (limpa) todos os dados inseridos pelo usuário antes de os apresentar, impedindo este tipo de ataque.
 
 ### IIFE (Immediately Invoked Function Expression)
 Uma **IIFE** é um padrão JavaScript onde todo o código está encapsulado numa função que corre imediatamente. No Capture Engine, toda a lógica está dentro de uma IIFE — isto impede conflitos com outras variáveis ou scripts.
 
 ### FOUC (Flash of Unstyled Content)
-**FOUC** é o flash momentâneo de conteúdo sem estilo que aparece antes de o JavaScript carregar (ex: fundo branco num utilizador de dark mode). O Capture Engine tem proteção anti-FOUC: aplica o tema antes de qualquer pintura do ecrã.
+**FOUC** é o flash momentâneo de conteúdo sem estilo que aparece antes de o JavaScript carregar (ex: fundo branco num usuário de dark mode). O Capture Engine tem proteção anti-FOUC: aplica o tema antes de qualquer pintura da tela.
 
 ### Estado Pristine
 O estado inicial e limpo da interface. Acontece quando abre a aplicação ou apaga a última sessão. Significa que a interface está vazia, campos limpos, e não há ainda nenhuma sessão ativa gravada na base de dados.
@@ -135,7 +135,7 @@ Função técnica chamada no arranque que atualiza visualmente a interface (bot�
 ```
 1. Abrir → Interface limpa, sem dados (estado inicial)
            ↓
-2. Identificar (opcional) → Escrever nome do utilizador e equipamento
+2. Identificar (opcional) → Escrever nome do usuário e equipamento
            ↓
 3. Capturar → Ctrl+V, arrastar arquivos, ou clicar "Adicionar Imagem"/"Adicionar Documento"
            ↓
@@ -191,9 +191,10 @@ Ao clicar numa imagem, abre um modal com visualizador completo.
 | Ação | Como fazer |
 |---|---|
 | **Abrir** | Clicar no thumbnail da imagem |
-| **Zoom in/out** | Roda do rato (scroll), centrado na posição do cursor |
+| **Zoom in/out** | Roda do mouse (scroll), centrado na posição do cursor |
 | **Pan (mover)** | Clicar e arrastar quando a imagem está ampliada |
 | **Zoom com botões** | Botões +/−/Reset na barra flutuante (aparece quando zoom > 100%) |
+| **Navegar ← →** | Botões de seta flutuantes nas laterais (visíveis quando há ≥2 imagens na sessão), ou teclas ArrowLeft / ArrowRight |
 | **Fechar** | Botão × ou clicar fora da imagem (apenas quando zoom = 100%) |
 
 **Limites de zoom:** 20% (mínimo) a 1000% (máximo).
@@ -210,7 +211,7 @@ O botão de anotação (ícone de caneta, dentro do modal de imagem) abre um can
 - **Retângulo** — desenha um retângulo por arrasto
 - **Círculo** — desenha uma elipse por arrasto
 - **Seta** — desenha uma seta direcional
-- **Desenho Livre** — traço livre com pipeline de suavização a três fases: EMA (α=0.35) em tempo real, suavização Laplaciana pós-traço (2 iterações), e simplificação RDP (ε=1.8px). Traço limpo mesmo com ratos de baixa qualidade ou tremor de mão. O traço fecha automaticamente se o cursor terminar a menos de 12px do ponto inicial.
+- **Desenho Livre** — traço à mão livre, suavizado em tempo real enquanto desenha (filtro EMA), para sair limpo mesmo com mouses de fraca qualidade ou tremor de mão. O traço que fica guardado é **igual ao que vê na tela** — exatamente os mesmos pontos, sem alisamento adicional depois de soltar e sem fechar o contorno sozinho.
 - **Texto** — clique para colocar texto; confirmar com Enter, cancelar com Escape
 
 **Ferramenta Texto — detalhes:**
@@ -224,7 +225,7 @@ O botão de anotação (ícone de caneta, dentro do modal de imagem) abre um can
 - Botões −/+ de espessura — controla espessura do traço (ou tamanho do texto quando Texto está ativo)
 - Desfazer / Refazer (Ctrl+Z / Ctrl+Y)
 
-**Confirmar anotação:** O botão "Confirmar" achata as anotações diretamente na imagem original em PNG, sem perda de qualidade. Esta ação é permanente — as anotações ficam parte da imagem.
+**Confirmar anotação:** O botão "Confirmar" funde as anotações na imagem original e guarda em PNG (um formato sem compressão com perdas, por isso o desenho não fica desfocado nem ganha manchas). Esta ação é permanente — as anotações passam a fazer parte da imagem.
 
 **Cancelar anotação:** Descarta todos os traços não confirmados e volta ao visualizador normal.
 
@@ -275,6 +276,8 @@ Gera um PDF com uma imagem por página.
 
 **Os arquivos originais não são alterados.** A conversão JPEG acontece apenas na memória, durante a geração do PDF. Os originais permanecem em PNG na sessão.
 
+**GIF animados no PDF:** apenas a primeira frame é incluída — a animação perde-se. Para preservar a animação, use o export ZIP.
+
 ---
 
 ### 5.7 Export ZIP
@@ -283,6 +286,7 @@ Empacota todos os itens da sessão (imagens e documentos) num único arquivo ZIP
 
 **O que é incluído:**
 - Imagens em PNG (no formato original, sem recompressão)
+- GIF animados no formato original, com animação intacta
 - Documentos em todos os formatos
 - Nomes de arquivo limpos baseados nas legendas/nomes definidos (ex: `imagem-1.png`, `relatorio.pdf`)
 
@@ -298,11 +302,11 @@ Empacota todos os itens da sessão (imagens e documentos) num único arquivo ZIP
 Cada abertura do Capture Engine começa com uma sessão nova em branco. A interface abre limpa — sem dados de sessões anteriores. Sessões anteriores ficam guardadas no histórico.
 
 **Quando a sessão aparece no histórico:**
-A sessão nova só aparece no histórico após a primeira interação real (colar uma imagem, escrever o nome do utilizador, arrastar um documento). Sessões sem interação não são guardadas.
+A sessão nova só aparece no histórico após a primeira interação real (colar uma imagem, escrever o nome do usuário, arrastar um documento). Sessões sem interação não são guardadas.
 
 **Identificação de sessão:**
 - **Nome da sessão** — campo de texto livre no topo da sidebar esquerda
-- **Campo User** — nome do utilizador que está a trabalhar (configurável)
+- **Campo User** — nome do usuário que está a trabalhar (configurável)
 - **Campo Equipamento** — nome do computador ou equipamento (configurável)
 - Se não for preenchido nenhum nome, a sessão recebe um identificador automático (`#0001`, `#0002`, etc.)
 
@@ -334,7 +338,7 @@ O Visual Builder é o painel de configuração. Está dividido em três abas:
 **Aba Interface:**
 - Nome da ferramenta (texto inicial + texto em destaque)
 - Cor principal (color picker)
-- Cor do texto sobre a cor principal (auto-deteção se vazio)
+- Cor do texto sobre a cor principal (auto-detecção se vazio)
 - Texto do rodapé (`{YEAR}` é substituído pelo ano atual)
 
 **Aba Histórico (Campos de Sessão):**
@@ -363,14 +367,14 @@ O botão Export abre o painel de exportação com duas opções:
 - Gera uma cópia limpa do arquivo com as configurações atuais
 - Remove o painel de administração, o Visual Builder e a capacidade de re-exportar
 - Ativa automaticamente o modo de produção (logs desativados)
-- Use para distribuir aos utilizadores finais
+- Use para distribuir aos usuários finais
 
 **Fluxo de distribuição típico:**
 ```
-Admin configura → Export Admin (backup) → Export User → distribui aos utilizadores
+Admin configura → Export Admin (backup) → Export User → distribui aos usuários
 ```
 
-> **⚠️ AVISO CRÍTICO — Atualizações e Same-Origin Policy:** Se distribuir uma nova versão da ferramenta (ex: enviar um novo ficheiro aos utilizadores), instrua-os a guardar o novo ficheiro **exatamente com o mesmo nome e na exata mesma pasta** do ficheiro antigo (substituindo-o). Devido às restrições de segurança dos browsers sobre caminhos locais (`file://`), usar um nome de ficheiro diferente ou uma pasta diferente forçará o browser a criar uma nova base de dados em branco, fazendo com que o utilizador perca o acesso ao histórico anterior.
+> **ℹ️ Atualizações e continuidade dos dados:** Pode distribuir uma nova versão da ferramenta (novo arquivo) sem receio de o usuário perder o histórico: em Windows com Edge/Chrome, **o nome e a pasta do arquivo não afetam o acesso aos dados** — todas as cópias abertas no mesmo perfil de browser partilham a mesma base `CaptureEngineDB` (testado em Edge 148 / Chrome 148). O acesso depende do **perfil de browser**, não do caminho. As exceções (que NÃO veem os dados) são: janela anônima, outro perfil, outro browser, e abrir de dentro de um ZIP sem extrair. Ver a seção de recuperação para o detalhe completo.
 
 ### 6.4 Tokens de configuração
 
@@ -378,33 +382,63 @@ Os tokens são as variáveis internas que controlam o comportamento da ferrament
 
 | Token | Valor padrão | O que controla |
 |---|---|---|
-| `TOKEN_TITLE_START` | `'Capture'` | Primeira parte do nome no topo (cor normal, bold) |
-| `TOKEN_TITLE_ACCENT` | `'Engine'` | Segunda parte (em cor de destaque, opacity 0.5) |
-| `TOKEN_TITLE_END` | `''` | Terceira parte do nome (cor normal, bold). Espaços manuais. Campo "Texto Final" no VB. |
+| `TOKEN_TITLE_START` | `'Capture '` | Primeira parte do nome no topo (cor normal, negrito). O espaço final é intencional. |
+| `TOKEN_TITLE_ACCENT` | `'Engine'` | Segunda parte (na cor de destaque, mais transparente) |
+| `TOKEN_TITLE_END` | `''` | Terceira parte do nome (cor normal, negrito). Espaços manuais. Campo "Texto Final" no VB. |
+| `TOKEN_TITLE_START_COLOR` | `''` | Cor da 1.ª parte do título (vazio = usa a cor normal do texto) |
+| `TOKEN_TITLE_ACCENT_COLOR` | `''` | Cor da 2.ª parte do título (vazio = usa a cor de destaque) |
+| `TOKEN_TITLE_END_COLOR` | `''` | Cor da 3.ª parte do título (vazio = usa a cor normal do texto) |
 | `TOKEN_MAIN_COLOR` | `'#0ea5e9'` | Cor principal da interface |
 | `TOKEN_ACCENT_FG_OVERRIDE` | `''` | Cor do texto sobre a cor principal (vazio = automático) |
-| `TOKEN_FOOTER_TEXT` | `'© {YEAR} • CAPTURE ENGINE'` | Texto do rodapé |
+| `TOKEN_FOOTER_TEXT` | `'© {YEAR} • CAPTURE ENGINE • DIOGO CARVALHO'` | Texto do rodapé |
 | `TOKEN_SHOW_SESSION_USER` | `true` | Mostra/oculta o Campo 1 (User) |
 | `TOKEN_SHOW_SESSION_PC` | `true` | Mostra/oculta o Campo 2 (Equipamento) |
 | `TOKEN_USER_LABEL` | `''` | Rótulo do Campo 1 (vazio = usa "User") |
 | `TOKEN_EQUIP_LABEL` | `''` | Rótulo do Campo 2 (vazio = usa "Equipamento") |
 | `TOKEN_JPEG_QUALITY` | `0.92` | Qualidade de compressão JPEG no export PDF |
 | `TOKEN_MAX_IMG_DIMENSION` | `0` | Dimensão máxima de imagens (0 = sem limite) |
-| `TOKEN_AUTO_PURGE_HOURS` | `48` | Horas de inatividade até purge automático |
+| `TOKEN_AUTO_PURGE_HOURS` | `48` | Horas de inatividade até purge automático. **Atenção ao redistribuir:** se reduzir este valor numa nova versão, sessões que antes sobreviveriam serão purgadas na próxima abertura — `purgeExpired()` usa sempre o valor atual do token. **⚠️ Valor 0 é destrutivo:** com valor `0`, o cutoff é `Date.now() - 0 = agora`, pelo que **todas as sessões existentes são apagadas imediatamente** na próxima abertura. Não usar para "desactivar" o purge — usar um valor muito alto (ex: `8760` = 1 ano) se se pretender purge infrequente. |
 | `TOKEN_DEBUG_MODE` | `true` | Logs na consola do browser (desativado em Export User) |
 
----
+### 6.5 Distribuir uma actualização (nova versão)
 
-## 7. Segurança e privacidade
+Quando existe uma nova versão do `capture-engine.html` e há utilizadores com sessões activas:
+
+**Os dados das sessões não estão no arquivo HTML** — estão no IndexedDB do browser. Substituir o arquivo não apaga nem migra dados. O fluxo correcto é:
+
+```
+1. Antes de actualizar — fazer Export Admin da versão actual
+   (preserva as configurações personalizadas — cores, nome, campos, rodapé)
+         ↓
+2. Abrir o novo capture-engine.html num editor de texto
+   Aplicar manualmente as configurações guardadas (ou re-configurar no Visual Builder)
+         ↓
+3. Fazer Export User → distribuir o novo arquivo aos utilizadores
+         ↓
+4. Os utilizadores abrem o novo arquivo — as sessões anteriores aparecem automaticamente
+   (o IndexedDB é partilhado por perfil de browser, não pelo arquivo)
+```
+
+**O que é seguro:**
+- Substituir o arquivo em qualquer pasta ou com qualquer nome — os dados continuam acessíveis
+- Uma versão mais nova vê as sessões criadas numa versão mais antiga (todos usam `CaptureEngineDB`)
+
+**O que requer atenção:**
+- Configurações personalizadas (cores, nome, tokens) **não viajam** com os dados — são parte do arquivo HTML e têm de ser reaplicadas manualmente ou via Export Admin
+- Se a nova versão incrementar a versão do schema IndexedDB (actualmente `2`), consultar `agents.md` §6 sobre migração de schema antes de distribuir
+
+**Aviso sobre `TOKEN_AUTO_PURGE_HOURS`:** se a nova versão tiver um valor de purge menor do que o anterior, sessões que ainda estariam vivas são purgadas na primeira abertura. Ver §6.4.
+
+---
 
 | Característica | Detalhe |
 |---|---|
 | **Zero dependências externas** | Sem CDNs, sem bibliotecas remotas, sem Google Fonts — nada carregado da internet |
 | **Isolado / Offline** | Funciona 100% offline; nenhum dado sai do dispositivo |
-| **Sanitização de inputs** | Todo o texto inserido pelo utilizador é sanitizado antes de ser apresentado (proteção XSS) |
-| **Content Security Policy** | Metatag CSP no cabeçalho HTML restringe scripts e recursos que podem ser carregados |
+| **Sanitização de inputs** | Todo o texto inserido pelo usuário é sanitizado antes de ser apresentado (proteção XSS) |
+| **Content Security Policy** | Metatag CSP no cabeçalho HTML restringe scripts e recursos que podem ser carregados. Diretivas activas: `default-src 'self' blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self';` |
 | **Admin Gate oculto** | O painel de admin requer 6 cliques no logo — invisível e inatingível acidentalmente |
-| **Sem registo** | Nenhum dado de utilização, telemetria ou analytics |
+| **Sem registro** | Nenhum dado de utilização, telemetria ou analytics |
 | **Sem cookies** | Usa IndexedDB e localStorage do browser (sem cookies de sessão) |
 
 ### Aviso sobre limpeza do browser
@@ -413,7 +447,7 @@ Os dados do Capture Engine estão guardados no IndexedDB do browser. **Se limpar
 
 ### Comportamento com múltiplas abas
 
-O Capture Engine não suporta estar aberto em múltiplas abas do mesmo browser ao mesmo tempo. Se tentar abrir o arquivo em duas abas, a segunda aba mostra um aviso de erro e não carrega. Feche a primeira aba antes de abrir noutra.
+O Capture Engine pode ser aberto em várias abas do mesmo browser — todas partilham a mesma base de dados local. **Atenção:** como todas as abas gravam na mesma base, editar a mesma sessão em duas abas ao mesmo tempo pode fazer com que uma sobreponha as alterações da outra (a última gravação prevalece). Para evitar confusão, trabalhe numa sessão de cada vez. Em versões anteriores, abrir uma segunda aba mostrava uma tela de erro a bloquear o uso; esse bloqueio foi removido.
 
 ---
 
@@ -423,11 +457,12 @@ O Capture Engine não suporta estar aberto em múltiplas abas do mesmo browser a
 |---|---|
 | **Sem sincronização** | Os dados só existem no browser do computador onde foram criados. Não há sincronização entre dispositivos. |
 | **Dependente do browser** | Limpar dados do browser apaga todos os dados. |
-| **Uma aba de cada vez** | Não suporta uso simultâneo em múltiplas abas do mesmo browser. |
+| **Múltiplas abas partilham a base** | Pode abrir em várias abas, mas todas usam a mesma base de dados local. Editar a mesma sessão em duas abas ao mesmo tempo pode fazer uma sobrepor a outra (prevalece a última gravação). |
 | **PDF sem documentos** | O export PDF processa apenas imagens. Documentos (PDF, DOCX, etc.) requerem export ZIP. |
 | **Sem preview de binários** | Documentos binários (PDF, DOCX, XLSX) não têm pré-visualização inline — apenas download. |
-| **Quota do browser** | O IndexedDB tem limites de armazenamento impostos pelo browser. Se o disco esgotar, a aplicação não consegue gravar novas capturas (falhando silenciosamente na interface, mas registando o erro na consola). As sessões anteriores já guardadas não são corrompidas. |
-| **GIF animados** | GIFs animados são capturados mas não animados — são tratados como imagem estática. |
+| **Quota do browser (atenção)** | O IndexedDB tem um limite de espaço definido pelo browser. Se esse espaço esgotar, a aplicação deixa de conseguir gravar novas capturas. **Importante:** de momento isto acontece sem aviso visível na tela — o erro só fica registado na consola técnica (F12). O que já estava guardado não se corrompe, mas uma captura nova feita com o espaço esgotado pode não chegar a ser gravada. Em sessões grandes, exporte com frequência. |
+| **Sem limite fixo de itens** | A ferramenta não impõe um número máximo de imagens ou documentos; o limite prático é o espaço de armazenamento do browser (ver linha acima). Em sessões muito grandes, o export de PDF/ZIP fica mais lento, porque tudo é processado na memória do browser. |
+| **GIF animados — comportamento por export** | O export **ZIP** inclui o arquivo GIF original com a animação intacta. O export **PDF** converte cada frame para JPEG e renderiza apenas a primeira frame — a animação perde-se. Se precisar preservar a animação, use sempre o export ZIP. |
 
 ---
 
@@ -446,30 +481,39 @@ O Capture Engine não suporta estar aberto em múltiplas abas do mesmo browser a
 ### O Ctrl+V não cola nada
 - Clique primeiro dentro da área da aplicação (fora de qualquer campo de texto) para garantir que a app tem foco
 - Em mobile, use o botão flutuante de colar (FAB) no canto inferior direito
-- Verifique se o browser tem permissão para aceder ao clipboard (aparece uma notificação)
+- Verifique se o browser tem permissão para acessar ao clipboard (aparece uma notificação)
 
 ### O botão PDF está desativado
 - O export PDF só funciona com imagens. Se há documentos (PDF, DOCX, etc.) na sessão, o botão desativa automaticamente.
 - Use o export ZIP para sessões com imagens e documentos juntos.
 
 ### O modal de anotação não fecha com Escape
-- Se uma ferramenta de anotação estiver ativa, Escape cancela a ferramenta — não fecha o modal. Prima Escape novamente para fechar.
+- Se uma ferramenta de anotação estiver ativa, Escape cancela a ferramenta — não fecha o modal. Pressione Escape novamente para fechar.
 
 ### Sessões com mais de 48 horas desapareceram
 - O purge automático apaga sessões sem atividade há mais de 48 horas (configurável). Este comportamento é intencional e pode ser ajustado pelo administrador via `TOKEN_AUTO_PURGE_HOURS`.
 
-### Perdi o ficheiro HTML. Perdi os dados? (Disaster Recovery)
-- **Talvez não — mas só em condições muito específicas.** Os dados não estão dentro do ficheiro HTML; ficam guardados no IndexedDB do browser, associados ao *endereço* do ficheiro **e ao browser/perfil** onde foram criados. Se apagou o ficheiro `capture-engine.html` mas o resto se mantém igual, pode recuperar criando um ficheiro com o **exato mesmo nome, na exata mesma pasta**, e abrindo-o no **mesmo browser e mesmo perfil**.
-- **A recuperação NÃO funciona se:** abrir numa **janela anónima/privada**; abrir num **perfil de browser diferente**; ou abrir o ficheiro **diretamente de dentro de um ZIP** (ex.: WinRAR) sem o extrair primeiro para uma pasta no disco. Em qualquer destes casos o browser usa um armazenamento diferente e os dados antigos **não aparecem**.
-- Este comportamento depende do browser e não é garantido em todos. **A forma fiável de não perder nada é exportar** (PDF ou ZIP) o que for importante — ver o aviso abaixo.
+### As minhas capturas desapareceram depois de fechar o browser
+- O mais provável é esgotamento silencioso da quota de armazenamento do browser. Quando o IndexedDB fica sem espaço, a gravação falha silenciosamente — o item aparece na grelha durante a sessão (via Object URL em memória) mas não chega a ser persistido. Ao fechar o browser, a memória é libertada e o item desaparece.
+- **Como confirmar:** abra as DevTools (F12) → separador Console → procure erros com a palavra `quota` ou `storage`.
+- **Como prevenir:** em sessões grandes, exporte com frequência (PDF ou ZIP). O administrador pode configurar `TOKEN_MAX_IMG_DIMENSION` para reduzir o tamanho de cada imagem antes de ser gravada — consultar o Visual Builder → aba Captura.
+
+### Perdi o arquivo HTML. Perdi os dados? (Disaster Recovery)
+- **Provavelmente não.** Os dados não estão dentro do arquivo HTML — ficam guardados no IndexedDB do browser, numa base partilhada por **perfil de browser** (comportamento confirmado por testes em Windows 11 com Edge 148 e Chrome 148; no Firefox e no Safari este detalhe não foi testado formalmente e pode variar). Se apagou o `capture-engine.html`, basta abrir **qualquer** cópia da ferramenta no **mesmo perfil do mesmo browser** e as sessões reaparecem.
+- **O que NÃO afeta o acesso aos dados** (confirmado por teste): o **nome** do arquivo, a **pasta**, o **disco/pen**, a **versão** (uma versão antiga vê as sessões da nova — todas usam a mesma base `CaptureEngineDB`) e até caminhos com espaços ou caracteres especiais. Tudo isto continua a encontrar os dados, desde que seja o mesmo perfil.
+- **O que NÃO encontra os dados** (origem/perfil diferente): **janela anônima/privada**, **outro perfil** do browser, **outro browser** (Edge vs Chrome têm bases separadas), e abrir **de dentro de um ZIP** sem extrair.
+- **Os dados são locais a cada máquina e NÃO viajam com a conta.** Mesmo com a sincronização do Chrome ligada, abrir a mesma conta/perfil **em outro computador não traz as sessões** (testado: aparece vazio). O Chrome sincroniza favoritos, senhas, etc., mas não o IndexedDB.
+- **Implicação para ambientes isolados (ex.: VDI):** como os dados vivem no perfil local daquela máquina/ambiente, sessões criadas dentro da VDI de um cliente ficam **isoladas** nessa VDI; sessões criadas no perfil local pessoal ficam todas juntas nesse perfil. *(Nota: ambientes com "roaming de perfil" gerenciados pela TI poderiam fazer os dados seguir o usuário entre máquinas — confirmar com a equipe de TI se for o caso.)*
 - Recuperação técnica de último recurso (requer conhecimentos): separador *Application > IndexedDB* das DevTools (F12), base `CaptureEngineDB`.
+
+> **A forma fiável de não perder nada é exportar (PDF ou ZIP) o que for importante.** Não há backup automático — é uma decisão de design (privacidade).
 
 ---
 
 ## 10. Perguntas frequentes
 
 **O meu arquivo HTML tem perto de 190KB. É normal?**
-Sim. O Capture Engine é uma aplicação completa encapsulada num único arquivo — inclui todo o CSS, toda a lógica JavaScript, e todos os ícones SVG inline. A versão de administrador (com o Visual Builder) ronda os 187KB; a versão exportada para utilizador final (Export User), sem o painel de admin, fica menor. Ambos os tamanhos são esperados para uma aplicação deste tipo.
+Sim. O Capture Engine é uma aplicação completa encapsulada num único arquivo — inclui todo o CSS, toda a lógica JavaScript, e todos os ícones SVG inline. A versão de administrador (com o Visual Builder) ronda os 187KB; a versão exportada para usuário final (Export User), sem o painel de admin, fica menor. Ambos os tamanhos são esperados para uma aplicação deste tipo.
 
 **Os meus dados ficam guardados para sempre?**
 Não. Sessões inativas há mais de 48 horas (por defeito) são apagadas automaticamente. Além disso, limpar os dados do browser apaga tudo. Exporte os dados importantes.
@@ -478,10 +522,10 @@ Não. Sessões inativas há mais de 48 horas (por defeito) são apagadas automat
 Sim — abra diretamente o `capture-engine.html` no browser.
 
 **Posso usar em Firefox?**
-Sim, Firefox 90+ é suportado. A experiência é idêntica ao Chrome/Edge.
+Sim, com uma ressalva. O Firefox 90+ é suportado para capturar, anotar e exportar. Porém, o comportamento de **partilha e recuperação de dados** entre arquivos `file://` (descrito na §9) só foi verificado formalmente em Chrome/Edge — no Firefox **não foi testado formalmente** e pode variar (ver §11). Para uso com requisitos de recuperação de histórico, prefira Chrome ou Edge. A forma fiável de não perder nada em qualquer browser é exportar (PDF/ZIP).
 
 **Posso ter múltiplas versões do Capture Engine abertas ao mesmo tempo?**
-Não no mesmo browser — só suporta uma aba. Mas pode ter versões diferentes abertas em browsers diferentes (ex: um no Edge e outro no Firefox).
+Sim. Pode abrir várias abas no mesmo browser (todas partilham a mesma base de dados local) ou versões diferentes em browsers diferentes (ex: uma no Edge e outra no Firefox, cada uma com a sua própria base). A única ressalva é não editar a mesma sessão em duas abas ao mesmo tempo, para uma não sobrepor a outra.
 
 **O que acontece se colocar o token `EXPORT MODAL` no rodapé?**
 Nada — a versão V15+ protege automaticamente os marcadores internos com um caractere invisível (zero-width space), impedindo que valores de tokens interfiram com o Quine Engine.
@@ -497,16 +541,20 @@ Sim — o Visual Builder (6 cliques no logo) permite personalizar cores, nome, c
 ## 11. Requisitos
 
 ### Requisitos mínimos
-- Browser moderno: Chrome 90+, Edge 90+ ou Firefox 90+ (O Safari possui suporte parcial e pode apresentar falhas de CORS ao abrir ficheiros locais `file://`, mas estas são mitigadas pelo fallback interno do Quine)
+- **Chrome 90+ / Edge 90+** — suporte completo, testado formalmente (Windows 11, Edge 148 / Chrome 148)
+- **Firefox 90+** — suporte declarado; não testado formalmente. O princípio de funcionamento é idêntico ao Chromium mas o comportamento específico de partilha de IndexedDB entre arquivos `file://` não foi verificado
+- **Safari** — suporte parcial; não testado formalmente. Pode apresentar falhas de CORS ao abrir arquivos locais `file://`, mitigadas pelo fallback `BOOT_HTML` do Quine; outros comportamentos não verificados
 - Sem internet, sem servidor, sem instalação
 - Qualquer sistema operativo com browser moderno
+
+> Para uso em produção com requisitos de recuperação de dados, recomenda-se Chrome ou Edge (Chromium) — são os únicos com comportamento verificado por testes reais.
 
 ---
 
 ## 12. Estrutura de arquivos
 
 ```
-V22/
+V23/
 ├── capture-engine.html          ← A aplicação completa — este é o arquivo que distribui
 ├── LICENSE                      ← Licença MIT (Diogo Carvalho)
 ├── readme.md                    ← Este guia (início aqui)
@@ -516,7 +564,7 @@ V22/
 └── validate.sh                  ← Verificação estática de integridade (corre antes de validar)
 ```
 
-**Qual arquivo distribuir aos utilizadores?**
+**Qual arquivo distribuir aos usuários?**
 - Para uso básico: apenas `capture-engine.html`
 - Os outros arquivos (`.md`) são documentação interna — não precisam de ser distribuídos
 
@@ -524,7 +572,7 @@ V22/
 
 ## 13. Arquitetura interna
 
-Esta secção é para quem precisa de entender como o sistema funciona internamente. Utilizadores finais podem ignorar.
+Esta seção é para quem precisa de entender como o sistema funciona internamente. Usuários finais podem ignorar.
 
 ### O arquivo único
 
@@ -571,7 +619,7 @@ capture-engine.html
     ├── Visual Builder    → Painel de configuração do administrador
     ├── Quine Engine      → Auto-exportação do arquivo com configurações
     ├── Admin Gate        → Ativa o modo admin (6 cliques no logo)
-    └── boot()            → Função de inicialização: configura tudo e chama init()
+    └── boot()            → Chamada por init() após openDB() e purgeExpired(). Inicializa todos os subsistemas da interface.
 ```
 
 ### Como os componentes se ligam
@@ -617,16 +665,16 @@ init()
 
 ---
 
-*Capture Engine V22 · Focado na simplicidade e uso 100% offline*
+*Capture Engine V23 · Focado na simplicidade e uso 100% offline*
 
 ---
 
 ## Licença
 
-Capture Engine — Copyright (c) 2026 **Diogo Carvalho** (@diogocarvalhoinfo). Distribuído sob a **Licença MIT** (ver ficheiro `LICENSE`).
+Capture Engine — Copyright (c) 2026 **Diogo Carvalho** (@diogocarvalhoinfo). Distribuído sob a **Licença MIT** (ver arquivo `LICENSE`).
 
-Autoria e contacto:
+Autoria e contato:
 - Site: https://diogocarvalhoinfo.com
 - GitHub: https://github.com/diogocarvalhoinfo
 
-Em linguagem simples: qualquer pessoa pode usar, copiar, alterar e distribuir a ferramenta, de graça, inclusive em contexto profissional ou comercial. A única condição é **manter o aviso de copyright** ("Diogo Carvalho") junto das cópias. O software é fornecido "como está", sem garantias. O texto do rodapé da aplicação pode ser personalizado pelo administrador (white-label) — isso é branding e não substitui nem remove o aviso de copyright no código e no ficheiro `LICENSE`.
+Em linguagem simples: qualquer pessoa pode usar, copiar, alterar e distribuir a ferramenta, de graça, inclusive em contexto profissional ou comercial. A única condição é **manter o aviso de copyright** ("Diogo Carvalho") junto das cópias. O software é fornecido "como está", sem garantias. O texto do rodapé da aplicação pode ser personalizado pelo administrador (white-label) — isso é branding e não substitui nem remove o aviso de copyright no código e no arquivo `LICENSE`.

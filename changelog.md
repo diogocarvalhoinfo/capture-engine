@@ -1,23 +1,130 @@
 # Changelog · Capture Engine
 
-> Registo de todas as versões. Cada entrada explica **o que mudou**, **porquê mudou**, e **o impacto real** para o utilizador.
+> Registro de todas as versões. Cada entrada explica **o que mudou**, **porquê mudou**, e **o impacto real** para o usuário.
 > Formato: `### Adicionado` — nova funcionalidade. `### Modificado` — comportamento existente alterado. `### Corrigido` — bug eliminado.
 
 ---
 
-## [V22.2] — 2026-05-31
+## [V23] — 2026-05-31
+
+Versão maior: correção de dois bugs de interação reportados pelo usuário (visíveis durante o uso, não no código estático) e substituição do mecanismo de reordenação.
+
+### Modificado
+
+**Documentação — auditoria universal (9 correções)**
+
+- `agents.md` §11: removido item de checklist "Botão Nova Sessão" — botão eliminado na V17, item era falso negativo garantido em qualquer execução
+- `agents.md` §2.5: documentada API completa do `SysLogger` (`info`/`warn` só com debug ativo; `error` sempre ativo)
+- `agents.md` §7: adicionadas assinaturas e descrições de `idbPut`, `idbGet`, `idbAll`, `idbDel`, `idbIdx` — funções de IDB usadas em todo o motor mas ausentes da referência
+- `agents.md` §7: documentadas `applyTokens()`, `initVbSync()` e `buildFilename()` — funções críticas presentes no diagrama de boot mas sem entrada na tabela de referência
+- `agents.md` §6: campo `exported` da tabela `sessions` passou de "para referência futura" para descrição factual (quando é definido, que lógica o usa, que é informativo/reservado)
+- `design-tokens.md`: `--drop-ph-bg` e `--drop-ph-border` corrigidos — descreviam-se como "ajustáveis sem Export" mas requerem edição direta do código-fonte; inacessíveis a admins via Visual Builder
+- `readme.md` §2: perfil Desenvolvedor/Agente IA expandido com referência explícita e descritiva a `agents.md`
+
+**Setas de navegação no visualizador de imagens** — adicionados botões ← → flutuantes no modal de imagem. Aparecem automaticamente quando há ≥2 imagens na sessão; ficam ocultos no modo de anotação (restaurados ao sair) e na lixeira com apenas 1 item. Estilo glassmorphism consistente com o zoom UI. Equivalentes às teclas ArrowLeft/ArrowRight já existentes (que foram mantidas).
+
+**Corrigido: cliques rápidos nas setas de navegação ativavam o zoom** — o `#ann-viewport` tem um listener de `dblclick` que faz zoom ao clicar duas vezes na imagem. Cliques rápidos nos botões ← → propagavam até ao viewport e eram interpretados como duplo-clique. Corrigido adicionando um guard no handler de `dblclick` que ignora eventos originados nos botões de navegação (`e.target.closest('#img-nav-prev,#img-nav-next')`).
+
+**`TOKEN_FOOTER_TEXT` — valor padrão atualizado para incluir o autor** — o texto do rodapé pré-preenchido no Visual Builder passou de `© {YEAR} • CAPTURE ENGINE` para `© {YEAR} • CAPTURE ENGINE • DIOGO CARVALHO`. Atualizado em `capture-engine.html`, `readme.md` e `design-tokens.md`.
+
+**Botão "Anotar" renomeado para "Editar"** — o botão do modal de imagem (id `ann-toggle`) que abre o modo de anotação passou a chamar-se "Editar". Apenas o rótulo visível mudou; a função (`annActivate()`) e o comportamento são os mesmos. Atualizada a referência em `agents.md` §7.
+
+**Ícone do botão "Editar" melhorado** — o lápis do botão `#ann-toggle` foi substituído por um traçado mais comprido, com a borracha arredondada no topo e a ponta menos afiada (estilo contorno, sem o triângulo cheio anterior). Apenas o SVG mudou; o comportamento é o mesmo. Verificado no browser.
+
+**Bloqueio de multi-aba removido** — abrir o Capture Engine numa segunda aba do mesmo browser já não mostra a tela de erro vermelho que substituía a interface. O manipulador `onblocked` do IndexedDB passou a apenas registar um aviso discreto na consola. Várias abas partilham a mesma base de dados local; a única ressalva é não editar a mesma sessão em duas abas ao mesmo tempo (a última gravação prevalece). Documentação atualizada em `readme.md` §7, §8 e §10 e `agents.md` §6 e §11. *(Nota: testado o arranque da app em viewport mobile durante esta sessão — sem erros de JS, sem camadas a cobrir o ecrã; os handlers respondem.)*
+
+### Corrigido (interação — após teste manual)
+
+**Não era possível reordenar imagens no mobile (toque)** — a reescrita da reordenação na V23 (Pointer Events) exige `touch-action: none` nos itens para o browser não interpretar o gesto como scroll. Porém, a media query mobile (`max-width:900px`) forçava `touch-action: manipulation` em `.t-item` e `.t-wrap`, anulando isso — e só nas imagens (os documentos `.d-item` não eram afetados, por isso já reordenavam no toque). Corrigido: `.t-item` e `.t-wrap` passam a `touch-action: none` também em mobile. Verificado no browser que o valor calculado é agora `none` em viewport de 375px. O toque simples para abrir continua a funcionar (`touch-action: none` não impede o clique).
+
+**Rodapé do Visual Builder não atualizava na app** — o campo "Texto do Rodapé" (`cfg-footer-text`) não tinha listener de `input` no `initVbSync`, ao contrário dos campos de cor, título e rótulos. O valor só era aplicado na exportação, nunca no preview ao vivo. Corrigido: adicionado o listener que atualiza `#footer-credits` ao editar (espelhando a substituição de `{YEAR}` do `applyTokens`). Verificado no browser: editar o campo altera o rodapé imediatamente.
+
+### Documentação (2.ª auditoria de 2026-05-31 — correcções críticas, verificadas no código)
+
+Quatro divergências identificadas numa segunda auditoria externa e confirmadas por leitura directa do `capture-engine.html`. Sem alterações de comportamento da app — apenas documentação e o script de validação.
+
+- **`sysColors` — estrutura completada (`agents.md` §9).** A tabela documentava `{main, fg}`; o código (`capture-engine.html`) declara `{main, fg, tStart, tAccent, tEnd}` — os 3 campos de cor de título (`tStart`/`tAccent`/`tEnd`) estavam ausentes. Um agente a mexer no motor de título/cores tinha uma visão incompleta do estado global. Corrigido com a estrutura real e a sua origem (tokens) e consumidores (`applyTokens`/`initVbSync`/Quine).
+- **`deactivateAdmin()` recategorizada (`agents.md` §7).** Estava listada na tabela "Funções de Anotação", mas pertence ao **Admin Gate** (oculta os botões ⚙️/💾; exposta como `window._deactivateAdmin`; chamada por `closeSettingsModal`). Movida para uma nova subsecção "Funções do Admin Gate".
+- **Contradição sobre o Firefox reconciliada (`readme.md` §10 ↔ §11/§9).** A FAQ afirmava "experiência idêntica ao Chrome/Edge", contradizendo §11 ("não testado formalmente") e o modelo de recuperação da §9. A FAQ passou a indicar que captura/anotação/exportação funcionam, mas que a partilha e recuperação de dados `file://` só foi verificada em Chromium — e a recomendar Chrome/Edge para requisitos de recuperação.
+- **`validate.sh` — número de versão deixou de ser hardcoded.** A verificação #8 tinha `V23` literal e quebraria (ou daria falso-positivo) no próximo version bump; além disso o protocolo de bump (`agents.md` §12) não a mencionava. Reescrita para **auto-detectar** a versão a partir do boot message (`Capture Engine Vxx Ready`) e confirmar que essa versão é consistente nas 3 referências de produto (comentário VB, badge, console). Resultado: o script nunca mais precisa de edição manual no bump e passa a **apanhar** referências de versão por substituir. Nota adicionada ao `agents.md` §12.
+
+### Documentação (auditoria de 2026-05-31 — correcções de alta prioridade)
+
+Três inconsistências de nível alto identificadas em auditoria externa e corrigidas no `design-tokens.md`. Sem alterações de comportamento — apenas a documentação passou a descrever o que o código faz.
+
+- **`TOKEN_TITLE_END` — versão de introdução corrigida.** A nota dizia "ativo desde V22"; o token foi adicionado nesta versão (V23), conforme o próprio changelog regista em "Nova Funcionalidade". Corrigido para "adicionado na V23".
+- **`TOKEN_JPEG_QUALITY` — comportamento fora do intervalo especificado.** A nota avisava que edição directa no código "não tem guard" mas não dizia o que acontecia. Documentado o comportamento real: valores fora de `[0, 1]` fazem o browser usar qualidade padrão da implementação (~0.92); valores dentro de `[0, 1]` mas fora de `[0.70, 0.95]` são aceites sem erro (produzem os artefactos ou desperdício de espaço já documentados).
+- **`TOKEN_ACCENT_FG_OVERRIDE` — algoritmo de contraste automático especificado.** A nota dizia apenas "calcula baseando-se na luminância relativa" sem detalhar o algoritmo. Documentado o algoritmo real presente no código: **YIQ** com ponderação `R×299 + G×587 + B×114` e limiar 128 (≥128 → texto escuro `#1a1917`; <128 → texto branco `#ffffff`). Adicionados três exemplos de cores de baixo contraste onde o resultado automático pode não atingir WCAG AA.
+
+### Documentação (auditoria de 2026-05-31)
+
+Reconciliação da documentação com o código real, após auditoria. Sem alterações de comportamento — apenas a documentação passou a descrever o que o código faz hoje.
+
+- **Comportamento de GIF animados por tipo de export documentado** (confirmado por teste do proprietário). `readme.md` §5.6, §5.7 e §8 actualizados: export **ZIP** preserva o arquivo GIF original com animação intacta; export **PDF** inclui apenas a primeira frame (a animação perde-se). A limitação anterior dizia apenas "tratado como imagem estática", sem distinguir os dois modos de export.
+- **Protocolo de version bump reescrito com placeholders genéricos** (`agents.md` §12). A versão anterior usava `V23` e `V24` como exemplos concretos dentro das próprias instruções, o que tornava o protocolo auto-obsoleto a cada bump. Substituído por `VERSAO_ANTERIOR` / `VERSAO_NOVA`, tornando o protocolo permanentemente correcto independentemente da versão actual.
+- **Migração de schema IndexedDB documentada com código executável** (`agents.md` §6). A nota existente avisava que a migração era necessária mas não instruía como fazê-la. Adicionados dois blocos de código: Caso A (adicionar nova store — seguro, sem migração de dados) e Caso B (alterar campos de store existente — requer iteração e reescrita), com regras críticas sobre o uso de `e.target.transaction` e atomicidade do `onupgradeneeded`.
+
+- **Anotação (desenho livre) alinhada com o código V23.** O `readme.md` (§5.3), o `agents.md` (§7) e o `design-tokens.md` ainda descreviam o pipeline antigo (EMA + suavização Laplaciana + simplificação RDP + fecho automático a 12px). O código V23 mantém **apenas** a suavização EMA em tempo real; a Laplaciana e o auto-fecho foram removidos e o RDP deixou de ser chamado. A documentação foi corrigida nos três arquivos. Removida a referência à função `laplacian()`, que já não existe no arquivo.
+- **Tabela de tokens do `readme.md` (§6.4) completada.** Faltavam três tokens que existem no código: `TOKEN_TITLE_START_COLOR`, `TOKEN_TITLE_ACCENT_COLOR` e `TOKEN_TITLE_END_COLOR`. Corrigido também o valor por defeito de `TOKEN_TITLE_START` para `'Capture '` (com o espaço final).
+- **Texto duplicado removido.** No `readme.md` (§9) havia dois bullets repetidos após o aviso de recuperação; no `changelog.md` o parágrafo de introdução da V23 estava duplicado. Ambos limpos.
+- **Cobertura de browser esclarecida na recuperação de dados.** O `readme.md` (§9) e o `agents.md` (§14) passaram a indicar que o modelo de partilha por perfil foi confirmado em Chromium/Windows; Firefox e Safari não foram testados formalmente.
+- **Aviso de quota tornado claro.** O `readme.md` (§8) explica agora que o esgotamento de espaço falha sem aviso visível na tela (só na consola), e recomenda exportar com frequência em sessões grandes. Acrescentada nota sobre ausência de limite fixo de itens.
+- **Anotação no código.** Adicionado comentário junto a `rdp()` no `capture-engine.html` a indicar que está definida mas inativa desde a V23.
+- **Instruções de execução do `validate.sh`.** O `agents.md` (§10) passou a explicar como correr o script (ambiente Bash; em Windows via Git Bash/WSL) e a alternativa manual.
+- **Nota de prevenção de deriva.** Adicionado item à checklist do `agents.md` (§11) para manter os três documentos sincronizados sempre que se altera um motor.
+- **Checklist de validação reorganizada.** A Seção 11 do `agents.md` passou a ter duas partes claras: **A — verificações sem browser** (mecânicas via `validate.sh` + leitura de código) e **B — Checklist de Teste Manual no Browser**, agora única e completa (sessão, anotação, reordenação, visual/tema, export, multi-aba). Os testes de export, reordenação e comportamento da anotação, que antes estavam dispersos por vários documentos, ficaram reunidos num só sítio.
+- **Linguagem.** Pequenos ajustes para linguagem mais clara e factual (ex.: "pasta inteligente", "sem perda de qualidade").
+- **Toda a documentação convertida para PT neutro.** Os quatro `.md` e a string de erro de multi-aba na interface foram uniformizados: `ficheiro→arquivo`, `ecrã→tela`, `seção` (de `secção`), `utilizador→usuário`, `rato→mouse`, `registo→registro`, `anónimo→anônimo`, `deteção→detecção`, `contacto→contato`, `telemóvel→celular`, `aceder→acessar`, `comutar→alternar`, `gerido→gerenciado`, `noutras→em outras`, `premir→pressionar`, `predefinido→padrão` (com correção de concordância, ex.: "do ecrã"→"da tela"). Termos já neutros (`equipamento`, `máquina`, `botão`, `também`, `guardar`, `gravar`) foram mantidos. A tabela-glossário do `agents.md` (§2.1) preservou os exemplos PT-PT de propósito — são o "antes" que ilustra o que evitar.
+- **Índice do `agents.md` completado.** Acrescentadas as Seções 13 (Decisões de Design) e 14 (Disaster Recovery), que existiam mas não constavam do índice.
+
+### Corrigido (desenho à mão livre — fidelidade do traço)
+
+> **Estado final (resumo):** RDP definido no código mas **não chamado** no fluxo de desenho. O traço livre é guardado com exactamente os mesmos pontos do preview (`annPath`), sem simplificação. A suavização activa é apenas o filtro EMA (α=0.35) em tempo real. Esta secção regista o percurso de decisões que levou a este estado.
+
+**O traço guardado deixou de ser arredondado ao soltar — impacto: o resultado é igual ao que se vê a desenhar**
+- Causa: ao soltar o mouse, o traço passava por uma suavização Laplaciana (2 iterações) antes de ser guardado, o que "alisava" e arredondava a forma em relação ao preview ao vivo.
+- Correção: removida a suavização Laplaciana no `mouseup`. O traço é guardado com os mesmos pontos do desenho, renderizado pela mesma curva (`annCR`) usada no preview. Mantida apenas a simplificação RDP (agora com epsilon 1.0, mais suave), que reduz pontos redundantes sem alterar a forma — a pedido do usuário (manter arquivos leves sem perda visual).
+- **Correção adicional (auto-fechar):** o traço ainda se alterava ao soltar quando a ponta ficava perto do início — o código marcava `closed = true` e a curva guardada **fechava-se sozinha** (ligava ponta ao início), algo que não acontecia durante o desenho. A pedido do usuário, o auto-fechar foi **removido por completo**: o traço guardado fica sempre aberto, idêntico ao desenhado. Removido também o círculo-indicador de "fechar" do preview, que deixou de fazer sentido.
+- **Correção final (quinas pontudas):** mesmo sem Laplaciana e sem auto-fechar, as quinas das curvas ficavam **suaves durante o desenho mas pontudas ao soltar**. Causa: a simplificação RDP removia os pontos intermédios das curvas; com menos pontos, a curva `annCR` fazia ângulos em vez de curvas. Como o traço já é filtrado em tempo real (só regista pontos a >5px de distância), o RDP poupava pouco e partia as curvas. **RDP removido do fluxo de desenho** (a função fica definida mas deixa de ser chamada): o traço é guardado com **exatamente os mesmos pontos** do preview (`annPath`), garantindo fidelidade total — o que se desenha é o que fica, quinas suaves incluídas.
+
+### Corrigido
+
+**Desenho à mão livre a piscar — impacto: traço estável durante o desenho**
+- Causa: o manipulador de `mousemove` limpava e repintava o canvas inteiro (`annRedraw`) a cada evento de mouse, o que produzia cintilação entre o `clearRect` e o repintar, sobretudo com histórico grande ou muitos eventos por segundo.
+- Correção: a acumulação de pontos do traço continua a acontecer a cada evento (precisão mantida), mas o **repintar do canvas passou a ser agendado via `requestAnimationFrame`**, coalescendo vários eventos num único repintar sincronizado com a tela. Adicionada também a limpeza do frame pendente (`cancelAnimationFrame`) no `mouseup` para o redraw final não ser sobreposto por um frame obsoleto. A matemática de suavização (EMA + Laplaciana + RDP) não foi alterada.
+
+**Imagens a piscar e a saltar de posição ao arrastar — impacto: reordenação estável, com mouse e toque**
+- Causa: a reordenação usava HTML5 drag-and-drop. Durante o `dragover`, mover o elemento arrastado no DOM (`insertBefore`/`appendChild`) alterava o que estava sob o cursor, o que voltava a disparar `dragover`/`dragleave` e reposicionava de novo — um ciclo de reposicionamento que continuava mesmo com o mouse imóvel.
+- Correção: a reordenação foi **reescrita com Pointer Events**. O `initReorder` deixou de depender do mecanismo nativo de drag; passou a seguir o ponteiro diretamente, com um limiar de ~6px antes de iniciar o arrasto (um clique simples continua a abrir o item). Removidos os atributos `draggable` e os handlers `dragstart`/`dragend` dos thumbs e documentos. Adicionado `touch-action: none` aos itens para o arrasto funcionar também em telas de toque. A persistência da nova ordem no IndexedDB mantém-se igual.
+
+**Correção de seguimento (mesmo ciclo):** após o primeiro teste, faltavam duas coisas no arrasto novo: (1) o `<img>` dentro de cada miniatura continuava a ser arrastável nativamente pelo browser, o que gerava uma *cópia fantasma* da imagem e impedia a reordenação — bloqueado agora via CSS (`-webkit-user-drag: none`, `pointer-events: none` na imagem) e em JS (`draggable=false` + cancelamento de `dragstart` nos itens); (2) a reordenação saltava de posição sem transição.
+
+**Reordenação reescrita com a técnica FLIP (arrasto livre estilo celular):** numa segunda iteração, o arrasto passou a comportar-se como nas apps de iPhone/Android. O item arrastado sai do fluxo e **segue o cursor/dedo livremente** (via `transform`), flutuando por cima dos restantes (`z-index`, sombra, contorno). Os outros itens **deslizam suavemente** para abrir/fechar espaço, usando FLIP (First-Last-Invert-Play) com uma transição CSS (`transform 0.22s`). Ao largar, o item **anima até ao lugar final** (snap suave) e só então a ordem é confirmada no DOM e gravada no IndexedDB. Mantida a supressão do clique-fantasma pós-arrasto e o limiar de ~6px que distingue clique de arrasto.
+
+**Refinamento do arrasto (3.ª iteração, modelo placeholder):** a pedido, o arrasto passou a usar um **espaço reservado (placeholder)** em vez de reordenar os itens em tempo real. Comportamento final: ao segurar, o item **encolhe para 75%** (`transform: scale(0.75)`) e flutua em `position: fixed` a seguir o cursor (offset de pega corrigido para a escala); no destino aparece um **placeholder de área cinza muito suave** (tom derivado de `--text` via `color-mix`, ajustável pelas variáveis `--drop-ph-bg`/`--drop-ph-border`); os outros itens deslizam à volta do placeholder (FLIP a cada deslocação); e **só ao soltar** é que o item real assume a posição do placeholder e volta ao tamanho normal. Adicionada limpeza de transforms residuais dos irmãos no fim do gesto.
+
+**Correção de flicker em fronteiras (4.ª iteração):** o placeholder oscilava (A→B→A) quando o cursor pairava junto à fronteira entre células, sobretudo perto da borda e na última linha. Três causas tratadas: (1) o cálculo do alvo passou a **excluir o próprio placeholder** (antes contava como célula e fazia o alvo alternar); (2) adicionada **histerese** — uma zona morta de ~18% à volta do centro de cada item, para o alvo só mudar quando o cursor passa o centro com margem, em vez de a cada micro-tremor; (3) reforçado o guard que ignora relocações que correspondem ao lugar atual do placeholder, evitando animações FLIP desnecessárias.
+
+**Correção da causa-raiz do flicker (5.ª iteração):** mesmo com histerese, o placeholder ainda saltava para a posição errada (ex.: arrastar da posição 1 para a 5 punha o espaço vazio na 8). Causa real identificada: o cálculo do alvo media `getBoundingClientRect` dos itens **enquanto estes deslizavam** (animação FLIP em curso), apanhando posições intermédias e decidindo o alvo errado, o que disparava novo FLIP — um ciclo. Correção: o `targetBefore` passou a usar a **geometria de repouso** (`offsetLeft`/`offsetTop`/`offsetWidth`/`offsetHeight`), que é independente dos `transform` da animação, mais o scroll do contentor. O alvo deixa de depender de posições transitórias, eliminando o salto.
+
+### Notas
+
+- Esta versão precisa de **teste manual no browser** (desenhar à mão livre; arrastar imagens/documentos para reordenar; confirmar que um clique simples ainda abre o item; testar em mouse e, se possível, em toque). A verificação estática (`validate.sh`) confirma apenas a integridade estrutural — passou 15/15.
+- O drop de **arquivos** vindos do sistema operativo para as zonas de imagens/documentos não foi alterado (continua a usar o mecanismo nativo, que é o adequado para esse caso).
+
+
 
 Resultado de uma auditoria externa de documentação, com as decisões de intenção confirmadas pelo proprietário (Diogo Carvalho).
 
 ### Adicionado
 
 **Licença MIT — impacto: a ferramenta pode ir para o GitHub e ser usada livremente por qualquer pessoa**
-- Novo ficheiro `LICENSE` (MIT, Copyright (c) 2026 Diogo Carvalho).
+- Novo arquivo `LICENSE` (MIT, Copyright (c) 2026 Diogo Carvalho).
 - Cabeçalho de copyright adicionado no topo do `capture-engine.html` (dentro de `<html>`, por isso é preservado pelo Quine em todos os exports). Garante que o aviso viaja mesmo quando só o `.html` é distribuído.
-- Secção "Licença" adicionada ao `readme.md`, em linguagem simples.
+- Seção "Licença" adicionada ao `readme.md`, em linguagem simples.
 
 **`validate.sh` — impacto: um agente de IA pode verificar a integridade sem abrir o browser e sem alucinar**
-- Script de verificação estática (apenas grep + contagens + sintaxe via `node` se disponível): contagem de markers (=11), presença das funções Quine, spans de título, ausência de `eval/Function/document.write`, regra zero-dependência, cabeçalho de licença, ausência de código removido, sintaxe JS. Resultado determinístico (sempre igual para o mesmo ficheiro). Documentado em `agents.md` (Secções 10 e 11).
+- Script de verificação estática (apenas grep + contagens + sintaxe via `node` se disponível): contagem de markers (=11), presença das funções Quine, spans de título, ausência de `eval/Function/document.write`, regra zero-dependência, cabeçalho de licença, ausência de código removido, sintaxe JS. Resultado determinístico (sempre igual para o mesmo arquivo). Documentado em `agents.md` (Seções 10 e 11).
 
 ### Removido
 
@@ -30,24 +137,28 @@ Resultado de uma auditoria externa de documentação, com as decisões de inten�
 ### Corrigido
 
 **Documentação de recuperação de desastres — impacto: deixa de prometer algo que falha em vários cenários**
-- A promessa "mesmo nome + mesma pasta → dados voltam" foi reescrita com as condições reais (confirmadas por teste): só funciona no **mesmo browser e mesmo perfil**, com o ficheiro **extraído para uma pasta** (não aberto de dentro de um ZIP), e **não** funciona em janela anónima/privada. Atualizado em `readme.md` §9 e `agents.md` §14.
+- A promessa "mesmo nome + mesma pasta → dados voltam" foi reescrita com as condições reais (confirmadas por teste): só funciona no **mesmo browser e mesmo perfil**, com o arquivo **extraído para uma pasta** (não aberto de dentro de um ZIP), e **não** funciona em janela anônima/privada. Atualizado em `readme.md` §9 e `agents.md` §14. *(Corrigido novamente na seção "modelo de armazenamento" mais abaixo: a bateria de testes provou que nome e pasta são irrelevantes — só o perfil de browser importa.)*
 
 **Contradição da contagem de markers — impacto: instrução de integridade coerente**
-- `agents.md` §5: o comentário do bloco `grep` dizia "Deve retornar 10"; corrigido para **11**, em linha com a Secção 11 e com o resultado real do `grep`. (A correção anunciada na V22.1 tinha ficado incompleta neste ponto.)
+- `agents.md` §5: o comentário do bloco `grep` dizia "Deve retornar 10"; corrigido para **11**, em linha com a Seção 11 e com o resultado real do `grep`. (A correção anunciada na V22.1 tinha ficado incompleta neste ponto.)
 
-**Tamanho do ficheiro no FAQ — impacto: número realista**
+**Tamanho do arquivo no FAQ — impacto: número realista**
 - `readme.md` §10: "140KB" corrigido para ~187KB (versão admin) com nota de que o Export User fica menor.
+
+### Documentação — modelo de armazenamento (confirmado por testes)
+
+Bateria de 13 testes executada pelo usuário em Windows 11 25H2 com Edge 148 e Chrome 148. Resultado: **o acesso aos dados é determinado pelo perfil de browser local**, não pelo nome/pasta/versão do arquivo (todos usam a mesma base `CaptureEngineDB`). Confirmado também que os dados são **locais à máquina** — não são sincronizados pela conta Google (mesmo perfil em outro PC = histórico vazio). A documentação de recuperação (README §9 e agents.md §14) foi reescrita para refletir o comportamento real e testado, substituindo a suposição anterior de que os dados eram "indexados pelo caminho do arquivo". Adicionada nota sobre isolamento natural por VDI e a possível exceção de ambientes com roaming de perfil. Protocolo e resultados documentados internamente (não incluídos no pacote distribuído).
 
 ### Documentação
 
-- **Linguagem promocional neutralizada** (decisão do proprietário): "Auditoria FAANG/Militar", "Auditoria Zero Trust", "premium", "blindadas", referência a "padrões de grandes empresas (Google, Stripe, Notion, Apple, Microsoft)" e título "Gold Standard" da Secção 2.3 do `agents.md` substituídos por descrições factuais.
+- **Linguagem promocional neutralizada** (decisão do proprietário): "Auditoria FAANG/Militar", "Auditoria Zero Trust", "premium", "blindadas", referência a "padrões de grandes empresas (Google, Stripe, Notion, Apple, Microsoft)" e título "Gold Standard" da Seção 2.3 do `agents.md` substituídos por descrições factuais.
 - **Modelo de ameaça XSS** explicitado em `agents.md` §1.3 (conteúdo de terceiros colado a partir de tickets de cliente).
 - **Aviso de dados efémeros** em linguagem simples adicionado ao topo do `readme.md`.
-- `readme.md` §12: estrutura de ficheiros atualizada com `LICENSE` e `validate.sh`.
+- `readme.md` §12: estrutura de arquivos atualizada com `LICENSE` e `validate.sh`.
 
 ### Decisões mantidas (confirmadas pelo proprietário, sem alteração de comportamento)
 
-- **Purge automático às 48h + sem backup automático** → comportamento **intencional** por privacidade. Para guardar, o utilizador exporta PDF/ZIP. Apenas clarificado na documentação, não alterado.
+- **Purge automático às 48h + sem backup automático** → comportamento **intencional** por privacidade. Para guardar, o usuário exporta PDF/ZIP. Apenas clarificado na documentação, não alterado.
 - **Título com 3 partes e cores independentes** → **funcionalidade desejada** (ex.: "C" verde, "B" amarelo, "F" azul). Mantida; removida da lista de "complexidade desnecessária" da auditoria.
 
 
@@ -64,7 +175,7 @@ Resultado de uma auditoria externa de documentação, com as decisões de inten�
 
 **INC #2 — Variável morta `_vbOverlayMdOnBackdrop` removida**
 - Resíduo da versão anterior em que o VB fechava ao clicar fora
-- Comportamento atual (fechar só pelo ✕) é intencional — ver Secção 13 do agents.md (Decisão D2)
+- Comportamento atual (fechar só pelo ✕) é intencional — ver Seção 13 do agents.md (Decisão D2)
 
 **INC #3 — ZIP path traversal: sanitização de backslash Windows**
 - `generateZIP`: adicionado `.replace(/\.\.\\/g, '')` para cobrir paths `..\` (Windows-style)
@@ -96,12 +207,12 @@ Resultado de uma auditoria externa de documentação, com as decisões de inten�
 
 ### Documentação
 
-- `agents.md`: nova Secção 13 "Decisões de Design Documentadas" (D1-D6)
-- `agents.md`: Secção 5 — nota sobre VB modal intencional
-- `agents.md`: Secção 7 — lógica de `updateBtns()` documentada
-- `agents.md`: Secção 9 — `_vbOverlayMdOnBackdrop` removida; nota sobre blob validation
-- `agents.md`: Secção 11 — checklist atualizada com verificações TOKEN_TITLE_END
-- `agents.md`: Secção 1.2 — TOKEN_TITLE_END documentado com exemplo de uso
+- `agents.md`: nova Seção 13 "Decisões de Design Documentadas" (D1-D6)
+- `agents.md`: Seção 5 — nota sobre VB modal intencional
+- `agents.md`: Seção 7 — lógica de `updateBtns()` documentada
+- `agents.md`: Seção 9 — `_vbOverlayMdOnBackdrop` removida; nota sobre blob validation
+- `agents.md`: Seção 11 — checklist atualizada com verificações TOKEN_TITLE_END
+- `agents.md`: Seção 1.2 — TOKEN_TITLE_END documentado com exemplo de uso
 
 ## [V22] — 2026-05-30
 ### Adicionado
@@ -127,10 +238,10 @@ A função `setLabel` (renomear imagem ativa) verificava duplicados apenas contr
 
 Quatro divergências documentação/código identificadas e corrigidas:
 
-- **`agents.md` — `genId` (Secção 3):** Formato documentado corrigido de `{prefix}_{entropia}` (2 partes, exemplo `img_1a2b3c4d5`) para o formato real de **3 partes**: `{prefix}_{Date.now()}_{5_chars_base36}` (ex: `img_1748611200000_a3f7k`). Adicionada explicação do papel de cada componente (timestamp para ordenação cronológica, base-36 para entropia contra colisões no mesmo milissegundo).
-- **`agents.md` — Contagem de marcadores (Secção 5):** Adicionada nota explicativa que distingue **8 strings únicas de marcadores** (cobertura de `sanitizeForQuine`) de **10 ocorrências no HTML** (resultado do `grep -c` no checklist). Elimina a ambiguidade entre os dois números que apareciam sem contexto.
-- **`agents.md` — Protocolo de Version Bump (Secção 12):** Corrigido de "2 locais dentro do `capture-engine.html`" para **3 locais**: comentário do Visual Builder, badge visual, e `SysLogger.info('Capture Engine Vxx Ready')`. Atualizada contagem de "5 locais vitais" para "5 ficheiros (6 substituições no total)".
-- **`agents.md` — Checklist (Secção 11):** Item de deduplicação agora é consistente com o comportamento real do código após a correção de `setLabel`.
+- **`agents.md` — `genId` (Seção 3):** Formato documentado corrigido de `{prefix}_{entropia}` (2 partes, exemplo `img_1a2b3c4d5`) para o formato real de **3 partes**: `{prefix}_{Date.now()}_{5_chars_base36}` (ex: `img_1748611200000_a3f7k`). Adicionada explicação do papel de cada componente (timestamp para ordenação cronológica, base-36 para entropia contra colisões no mesmo milissegundo).
+- **`agents.md` — Contagem de marcadores (Seção 5):** Adicionada nota explicativa que distingue **8 strings únicas de marcadores** (cobertura de `sanitizeForQuine`) de **10 ocorrências no HTML** (resultado do `grep -c` no checklist). Elimina a ambiguidade entre os dois números que apareciam sem contexto.
+- **`agents.md` — Protocolo de Version Bump (Seção 12):** Corrigido de "2 locais dentro do `capture-engine.html`" para **3 locais**: comentário do Visual Builder, badge visual, e `SysLogger.info('Capture Engine Vxx Ready')`. Atualizada contagem de "5 locais vitais" para "5 arquivos (6 substituições no total)".
+- **`agents.md` — Checklist (Seção 11):** Item de deduplicação agora é consistente com o comportamento real do código após a correção de `setLabel`.
 
 ### Auditoria de consistência — correções adicionais
 
@@ -140,19 +251,19 @@ A função `setDocName` (renomear documento ativo) verificava duplicados apenas 
 
 **Bug `annDrawShape` — side effects no branch `arrow`**
 
-`annDrawShape` é uma função de desenho pura chamada por `annRedraw` (incluindo em undo/redo). O branch `type === 'arrow'` continha `annIsDirty = true` e manipulação de DOM (`btn-admin-save`, `btn-ann-close`) — side effects que não pertencem a uma função de draw. Consequência: abrir o modal de uma imagem com setas anotadas marcava imediatamente `annIsDirty = true` e exibia o botão de Export sem o utilizador ter editado nada. Corrigido: side effects removidos do branch arrow; o estado dirty é gerido exclusivamente pelos event handlers de input (mouseup, commit text).
+`annDrawShape` é uma função de desenho pura chamada por `annRedraw` (incluindo em undo/redo). O branch `type === 'arrow'` continha `annIsDirty = true` e manipulação de DOM (`btn-admin-save`, `btn-ann-close`) — side effects que não pertencem a uma função de draw. Consequência: abrir o modal de uma imagem com setas anotadas marcava imediatamente `annIsDirty = true` e exibia o botão de Export sem o usuário ter editado nada. Corrigido: side effects removidos do branch arrow; o estado dirty é gerenciado exclusivamente pelos event handlers de input (mouseup, commit text).
 
 **`agents.md` — Contagem de markers: 10 → 11**
 
 O `grep -c` real retorna 11 (não 10). Os 3 locais em `agents.md` que diziam 10 foram corrigidos para 11, e a nota explicativa expandida para detalhar as 4 categorias de linhas: 8 estruturais, 1 em `boot()`, 1 em `sanitizeForQuine`, 1 em `exportFile`.
 
-**`agents.md` — Secção 9: 9 variáveis de estado adicionadas à tabela**
+**`agents.md` — Seção 9: 9 variáveis de estado adicionadas à tabela**
 
 Variáveis ausentes da tabela de referência rápida adicionadas: `PRISTINE_HTML` (fonte primária do Quine), 4 flags de gesture de modal (`_imgOverlayMdOnBackdrop`, `_textOverlayMdOnBackdrop`, `_vbOverlayMdOnBackdrop`, `_expOverlayMdOnBackdrop`), `textModalItemId`, `textModalIsTrash`, `ANN_SIZES`, `ANN_TEXT_SIZES`.
 
 **`design-tokens.md` — `TOKEN_NOME` clarificado**
 
-`TOKEN_NOME` na secção de sintaxe era ambíguo (parecia um token real). Clarificado como placeholder de sintaxe.
+`TOKEN_NOME` na seção de sintaxe era ambíguo (parecia um token real). Clarificado como placeholder de sintaxe.
 
 ---
 
@@ -162,7 +273,7 @@ Variáveis ausentes da tabela de referência rápida adicionadas: `PRISTINE_HTML
 
 **Bug crítico do Quine Engine — impacto: configurações do administrador agora são corretamente aplicadas em todos os exports**
 
-O regex de substituição de tokens de string no `exportFile()` usava o padrão `/const TOKEN_NOME='[^']*'/` (sem espaços em redor do `=`), enquanto as declarações reais no código têm o formato `const TOKEN_NOME = 'valor'` (com espaços). Consequência: todas as substituições de string — cor principal, título, texto do rodapé, rótulos de campos — falhavam silenciosamente. O arquivo exportado ignorava as configurações do Visual Builder e mantinha sempre os valores predefinidos. Corrigido com regex flexível `\s*=\s*` que aceita espaços opcionais; o output escreve sempre com espaços para consistência de leitura.
+O regex de substituição de tokens de string no `exportFile()` usava o padrão `/const TOKEN_NOME='[^']*'/` (sem espaços em redor do `=`), enquanto as declarações reais no código têm o formato `const TOKEN_NOME = 'valor'` (com espaços). Consequência: todas as substituições de string — cor principal, título, texto do rodapé, rótulos de campos — falhavam silenciosamente. O arquivo exportado ignorava as configurações do Visual Builder e mantinha sempre os valores padrão. Corrigido com regex flexível `\s*=\s*` que aceita espaços opcionais; o output escreve sempre com espaços para consistência de leitura.
 
 Tokens afetados: `TOKEN_MAIN_COLOR`, `TOKEN_ACCENT_FG_OVERRIDE`, `TOKEN_TITLE_START`, `TOKEN_TITLE_ACCENT`, `TOKEN_SUBTITLE`, `TOKEN_USER_LABEL`, `TOKEN_EQUIP_LABEL`, `TOKEN_FOOTER_TEXT`.
 
@@ -172,11 +283,11 @@ Tokens não afetados (usavam regex `=[^;]+` sem aspas, já funcionavam): `TOKEN_
 
 Auditoria completa de consistência entre documentação e código. Todas as divergências identificadas foram corrigidas:
 
-- **`agents.md`:** Contagem de markers corrigida de 8 para 10 (com nota sobre o segundo par `ADMIN_JS` em `boot()`); localização de `BOOT_HTML` corrigida para "dentro do bloco ADMIN_JS"; 15+ variáveis de estado global adicionadas à Secção 9 (`lastSaveAt`, `pdfFmt`, `zipModeActive`, `modalIsTrash`, `modalItemId`, variáveis de zoom/pan, variáveis de anotação em progresso); `idbTx` adicionada à tabela de funções críticas; schema de `localStorage` documentado (chave `theme`, histórico de `ec_pending_session`); modo PDF `exact` documentado na Secção 8.
-- **`readme.md`:** Diagrama `boot()` corrigido — hierarquia invertida (`init → boot`, não `boot → init`) e lista de funções expandida de 7 para 18 chamadas reais; termos `Estado Pristine` e `initSessionSync` adicionados ao glossário; secção de Diagnóstico de Export adicionada para administradores; suporte Safari documentado (parcial, mitigado pelo fallback `BOOT_HTML`).
+- **`agents.md`:** Contagem de markers corrigida de 8 para 10 (com nota sobre o segundo par `ADMIN_JS` em `boot()`); localização de `BOOT_HTML` corrigida para "dentro do bloco ADMIN_JS"; 15+ variáveis de estado global adicionadas à Seção 9 (`lastSaveAt`, `pdfFmt`, `zipModeActive`, `modalIsTrash`, `modalItemId`, variáveis de zoom/pan, variáveis de anotação em progresso); `idbTx` adicionada à tabela de funções críticas; schema de `localStorage` documentado (chave `theme`, histórico de `ec_pending_session`); modo PDF `exact` documentado na Seção 8.
+- **`readme.md`:** Diagrama `boot()` corrigido — hierarquia invertida (`init → boot`, não `boot → init`) e lista de funções expandida de 7 para 18 chamadas reais; termos `Estado Pristine` e `initSessionSync` adicionados ao glossário; seção de Diagnóstico de Export adicionada para administradores; suporte Safari documentado (parcial, mitigado pelo fallback `BOOT_HTML`).
 - **`design-tokens.md`:** Instrução de formato de tokens atualizada para refletir que espaços à volta do `=` são suportados e recomendados; referência a "V17" em `TOKEN_TITLE_END` corrigida para "a partir da V17".
 - **`changelog.md`:** Nomenclatura "Zero Trust Audit" substituída por "Auditoria de Resiliência Operacional" em todas as ocorrências da V20.
-- **`agents.md` — Checklist (Secção 11):** Corrigida referência residual a "8 markers" (deve ser 10); adicionada nova secção **Documentação** com dois itens preventivos: verificação do diagrama `boot()` sempre que uma função de inicialização for adicionada ou removida, e verificação da tabela de variáveis globais sempre que uma nova variável de estado for introduzida.
+- **`agents.md` — Checklist (Seção 11):** Corrigida referência residual a "8 markers" (deve ser 10); adicionada nova seção **Documentação** com dois itens preventivos: verificação do diagrama `boot()` sempre que uma função de inicialização for adicionada ou removida, e verificação da tabela de variáveis globais sempre que uma nova variável de estado for introduzida.
 
 ---
 
@@ -189,7 +300,7 @@ Auditoria completa de consistência entre documentação e código. Todas as div
 - **Pré-visualização (Hover):** Arquivos na lixeira passam a exibir um ícone de inspecção ("olho") quando o cursor é posicionado sobre eles, melhorando a interatividade visual.
 
 **Alerta visual suave ao fechar sem guardar — impacto: feedback intuitivo sem agressividade**
-- Introduzida uma animação de aviso fluida (*pulse* com escala a 1.08x) nos botões de "Confirmar" e "Cancelar", que é acionada caso o utilizador tente fechar o modal com modificações pendentes por gravar.
+- Introduzida uma animação de aviso fluida (*pulse* com escala a 1.08x) nos botões de "Confirmar" e "Cancelar", que é acionada caso o usuário tente fechar o modal com modificações pendentes por gravar.
 
 ### Modificado
 
@@ -197,7 +308,7 @@ Auditoria completa de consistência entre documentação e código. Todas as div
 - Introduzida uma flag de ciclo de vida em tempo real (`annIsDirty`) para detetar alterações efetivas feitas com o cursor. Isto substitui as pesadas comparações de base de dados, eliminando os falsos positivos que bloqueavam indevidamente o fecho imediato das imagens.
 
 **Lógica de fecho dinâmico do modal de edição — impacto: proteção invisível contra perda de dados**
-- O botão de "Fechar" (`X`) no canto superior direito do modal desaparece dinamicamente assim que uma edição é iniciada. O botão permanece visível apenas se não houver modificações pendentes, canalizando o utilizador para cliques seguros e prevenindo encerramentos acidentais.
+- O botão de "Fechar" (`X`) no canto superior direito do modal desaparece dinamicamente assim que uma edição é iniciada. O botão permanece visível apenas se não houver modificações pendentes, canalizando o usuário para cliques seguros e prevenindo encerramentos acidentais.
 
 **Padronização e UI dos botões de ação — impacto: aspeto visual mais uniforme e limpo**
 - Removido o efeito de sombra (`box-shadow`) nos botões de ação, padronizando o design para um aspeto mais limpo, harmonioso e com maior destaque dentro da UI.
@@ -220,9 +331,9 @@ Auditoria completa de consistência entre documentação e código. Todas as div
 ### Auditoria de Resiliência Operacional
 
 **Recuperação de Desastres e Expectativas — impacto: eliminação de risco de perda de dados e falsas expectativas**
-- **Same-Origin Policy Documentada:** Adicionado alerta crítico para administradores garantirem a consistência do nome e pasta do ficheiro nas atualizações enviadas aos utilizadores, prevenindo o reinício silencioso da base de dados e aparente perda de histórico.
+- **Same-Origin Policy Documentada:** Adicionado alerta crítico para administradores garantirem a consistência do nome e pasta do arquivo nas atualizações enviadas aos usuários, prevenindo o reinício silencioso da base de dados e aparente perda de histórico.
 - **Desambiguação do Export:** Definida explicitamente a regra de que os botões de Exportar NUNCA guardam os dados da sessão corrente (apenas a configuração).
-- **Mecanismos de Esgotamento de Quota:** Documentado o comportamento passivo da aplicação ao esgotar o armazenamento do disco, de forma a acalmar os utilizadores num eventual desastre (as sessões anteriores ficam salvaguardas e ilesas).
+- **Mecanismos de Esgotamento de Quota:** Documentado o comportamento passivo da aplicação ao esgotar o armazenamento do disco, de forma a acalmar os usuários num eventual desastre (as sessões anteriores ficam salvaguardas e ilesas).
 - **Disaster Recovery e DevTools:** Adicionado aos manuais operacionais novos passos para recuperar dados bloqueados ou dados corrompidos usando apenas os recursos nativos e as premissas estritas do IndexedDB, e documentada a lógica oculta de contorno a bloqueios CORS do WebKit/Chromium em ambientes `file://` que justificam o `BOOT_HTML`.
 
 **Finalização da Auditoria de Resiliência Operacional — impacto: correção final de inconsistências técnicas**
@@ -239,7 +350,7 @@ Auditoria completa de consistência entre documentação e código. Todas as div
 
 ### Modificado
 
-**Desenho livre — suavização equilibrada para ratos de baixa qualidade — impacto: traços suaves sem perder cantos definidos**
+**Desenho livre — suavização equilibrada para mouses de baixa qualidade — impacto: traços suaves sem perder cantos definidos**
 
 - EMA `alpha` ajustado de `0.55` para `0.35` — meio termo entre responsividade e suavização; permite desenhar formas com cantos (quadrados, retângulos) sem que as esquinas sejam demasiado arredondadas.
 - Adicionada passagem de suavização **Laplaciana** (2 iterações) antes do RDP no `mouseup`, eliminando jitter residual sem deformar cantos.
@@ -269,7 +380,7 @@ O guia de atalho Windows (`CaptureEngineApp-Atalho.md`) foi removido do pacote a
 - `annHistory` agora armazena `{bold, italic, fontSize}` por entrada de texto, permitindo fidelidade total na re-renderização.
 - `annShowTextInput` refatorizado: aceita `prefillText` opcional para suportar edição de texto existente.
 - Botões B/I aparecem automaticamente ao selecionar a ferramenta Texto e ocultam ao mudar para outra ferramenta.
-- `annEditingTextIdx` rastreia se o utilizador está a editar uma entrada existente ou a criar uma nova.
+- `annEditingTextIdx` rastreia se o usuário está a editar uma entrada existente ou a criar uma nova.
 
 ### Corrigido (pós-release)
 
@@ -277,7 +388,7 @@ O guia de atalho Windows (`CaptureEngineApp-Atalho.md`) foi removido do pacote a
 - **Fix: Salto invertido (texto subia)** — O `<input>` mesmo com `padding:0` adicionava *internal leading* que deslocava o texto visível abaixo do topo do elemento. Corrigido forçando `line-height` e `height` do input ao valor de `scaledFontSize` — o texto fica encostado ao topo, alinhado com o `textBaseline='top'` do canvas.
 - **Fix: Double-click criava novo texto em vez de editar** — O `mousedown` disparava antes do `dblclick` na sequência de eventos do browser (`mousedown → mouseup → click → mousedown → mouseup → click → dblclick`), chamando `annShowTextInput` com `annEditingTextIdx=-1` e destruindo a intenção de edição. Solução: single-click aguarda **220ms** via `setTimeout` antes de abrir input novo; o `dblclick` cancela o timer e toma conta da edição.
 - **Fix: Cor não mudava durante edição de texto** — Clicar numa swatch disparava `blur` no input (perda de foco), fazendo `commit()` antes de a cor ser aplicada. Corrigido com `mousedown.preventDefault()` nas swatches, botões B e I **apenas quando o input está ativo** — o input mantém foco, `inp.style.color` atualiza em tempo real, e `inp.focus()` garante continuidade de digitação.
-- **Fix: Perda de texto ao premir Escape durante edição** — O `dblclick` fazia `annHistory.splice(_i, 1)` imediatamente ao abrir o input. Se o utilizador premisse Escape, o texto era apagado permanentemente. Corrigido: sem splice; `annRedraw()` passa a saltar o índice `annEditingTextIdx` (texto fica em "ghost" durante edição); Escape faz `annRedraw()` que o restaura.
+- **Fix: Perda de texto ao pressionar Escape durante edição** — O `dblclick` fazia `annHistory.splice(_i, 1)` imediatamente ao abrir o input. Se o usuário pressionasse Escape, o texto era apagado permanentemente. Corrigido: sem splice; `annRedraw()` passa a saltar o índice `annEditingTextIdx` (texto fica em "ghost" durante edição); Escape faz `annRedraw()` que o restaura.
 - **Fix: Timer fantasma em `annDeactivate`** — `annTextClickTimer` era declarado dentro de `initAnnotation()`, tornando-o inacessível a `annDeactivate`. Ao fechar o modal durante os 220ms, o timer disparava `annShowTextInput` num overlay invisível. Corrigido: timer hoistado para scope de módulo; `annDeactivate` limpa-o explicitamente.
 
 #### Visual Builder — Admin Gate
@@ -289,7 +400,7 @@ O guia de atalho Windows (`CaptureEngineApp-Atalho.md`) foi removido do pacote a
   2. **Threshold 3px → 5px** — pontos mais próximos que 5px do anterior são descartados.
   3. **RDP no commit (ε=1.5px)** — ao soltar o mouse, o path é simplificado com Ramer-Douglas-Peucker antes de ser guardado em `annHistory`, removendo pontos colineares redundantes sem alterar a geometria visível.
 
-> **Nota:** Estes valores de EMA (α=0.55) e RDP (ε=1.5px) foram os valores iniciais. Foram posteriormente ajustados para α=0.35 e ε=1.8px na secção "Modificado" acima.
+> **Nota:** Estes valores de EMA (α=0.55) e RDP (ε=1.5px) foram os valores iniciais. Foram posteriormente ajustados para α=0.35 e ε=1.8px na seção "Modificado" acima.
 
 ---
 
@@ -299,7 +410,7 @@ O guia de atalho Windows (`CaptureEngineApp-Atalho.md`) foi removido do pacote a
 
 **Sessão criada apenas na primeira interação real — impacto: abrir e fechar o programa sem usar não gera sessão no histórico**
 
-Anteriormente, `init()` chamava `createSession()` de forma incondicional ao abrir o arquivo — uma sessão era escrita no IndexedDB mesmo que o utilizador abrisse e fechasse o programa sem qualquer interação. Ao longo do tempo, isto acumulava sessões vazias no histórico. Agora `init()` não cria sessão. A criação acontece de forma lazy via `ensureSession()`, que é chamada automaticamente no primeiro evento real: digitar nos campos de sessão, colar uma imagem, arrastar um documento. Sessão sem interação = sessão inexistente.
+Anteriormente, `init()` chamava `createSession()` de forma incondicional ao abrir o arquivo — uma sessão era escrita no IndexedDB mesmo que o usuário abrisse e fechasse o programa sem qualquer interação. Ao longo do tempo, isto acumulava sessões vazias no histórico. Agora `init()` não cria sessão. A criação acontece de forma lazy via `ensureSession()`, que é chamada automaticamente no primeiro evento real: digitar nos campos de sessão, colar uma imagem, arrastar um documento. Sessão sem interação = sessão inexistente.
 
 Alterações técnicas:
 - `init()`: removida chamada `await createSession()`
@@ -332,9 +443,9 @@ O traço de desenho livre era renderizado com `lineTo` puro, produzindo linhas q
 
 ### Modificado
 
-**Remoção do botão e mecanismo de "Nova Sessão" — impacto: utilizador não consegue abrir sessões em janelas separadas fora do launcher VBS**
+**Remoção do botão e mecanismo de "Nova Sessão" — impacto: usuário não consegue abrir sessões em janelas separadas fora do launcher VBS**
 
-O botão "Nova Sessão" (ícone de duplos quadrados sobrepostos na barra de topo) foi removido por decisão de produto. O fluxo de abrir uma nova sessão numa janela independente fazia sentido apenas em conjunto com o launcher `CaptureEngineApp.vbs`; fora desse contexto, o utilizador podia inadvertidamente abrir múltiplas instâncias do Capture Engine no browser, cada uma com o seu próprio contexto de sessão, gerando confusão. A remoção garante que o fluxo de trabalho é sempre numa única janela, com navegação entre sessões feita pelo histórico interno.
+O botão "Nova Sessão" (ícone de duplos quadrados sobrepostos na barra de topo) foi removido por decisão de produto. O fluxo de abrir uma nova sessão numa janela independente fazia sentido apenas em conjunto com o launcher `CaptureEngineApp.vbs`; fora desse contexto, o usuário podia inadvertidamente abrir múltiplas instâncias do Capture Engine no browser, cada uma com o seu próprio contexto de sessão, gerando confusão. A remoção garante que o fluxo de trabalho é sempre numa única janela, com navegação entre sessões feita pelo histórico interno.
 
 Remoções associadas:
 - HTML: bloco `<button id="btn-new-sess">` da barra de topo
@@ -354,9 +465,9 @@ Após a remoção do botão de nova sessão, foram identificados e eliminados do
 
 **Documentação completamente reescrita — impacto: onboarding sem dependência de conhecimento verbal**
 
-Toda a documentação foi auditada, reorganizada e expandida seguindo práticas comuns de boa documentação técnica (glossário, perfis de utilizador, fluxos reais, FAQ). As principais mudanças:
+Toda a documentação foi auditada, reorganizada e expandida seguindo práticas comuns de boa documentação técnica (glossário, perfis de usuário, fluxos reais, FAQ). As principais mudanças:
 
-- `readme.md` — Expandido de guia funcional para documentação completa com glossário de termos técnicos, perfis de utilizador (utilizador final / administrador / desenvolvedor), fluxos reais, limitações conhecidas, FAQ, e schema da base de dados. Qualquer pessoa sem contexto prévio consegue entender o sistema sem perguntar aos criadores.
+- `readme.md` — Expandido de guia funcional para documentação completa com glossário de termos técnicos, perfis de usuário (usuário final / administrador / desenvolvedor), fluxos reais, limitações conhecidas, FAQ, e schema da base de dados. Qualquer pessoa sem contexto prévio consegue entender o sistema sem perguntar aos criadores.
 
 - `agents.md` — Expandido com schema completo do IndexedDB (campos, tipos, obrigatoriedade, índices), documentação de `ec_pending_session`, `BOOT_HTML`, `_ensurePromise`, `isDirty`, `_vbLabelDirty`, e `sysColors`. Adicionados fluxos de comportamento em diagrama (captura de imagem, Export User, apagar sessão ativa). Adicionada tabela de referência rápida de funções críticas. Adicionada documentação de variáveis de estado global.
 
@@ -372,11 +483,11 @@ Toda a documentação foi auditada, reorganizada e expandida seguindo práticas 
 
 **Race condition na criação de sessões — comportamento: sem impacto visível, mas dado potencialmente corrompido**
 
-Ao colar imagem e texto simultaneamente (dois `Ctrl+V` muito rápidos), a aplicação podia criar duas sessões em paralelo em vez de uma. O utilizador não notaria imediatamente — a interface parecia normal — mas a base de dados ficaria com uma sessão "fantasma" sem conteúdo. A causa: ambas as operações assíncronas verificavam `if(sessId)return` ao mesmo tempo, antes de qualquer uma ter terminado de criar a sessão. Adicionado um mutex (`_ensurePromise`) que garante que a segunda operação espera a primeira terminar.
+Ao colar imagem e texto simultaneamente (dois `Ctrl+V` muito rápidos), a aplicação podia criar duas sessões em paralelo em vez de uma. O usuário não notaria imediatamente — a interface parecia normal — mas a base de dados ficaria com uma sessão "fantasma" sem conteúdo. A causa: ambas as operações assíncronas verificavam `if(sessId)return` ao mesmo tempo, antes de qualquer uma ter terminado de criar a sessão. Adicionado um mutex (`_ensurePromise`) que garante que a segunda operação espera a primeira terminar.
 
 **Quine Engine corrompido por certos textos em tokens — comportamento: export de User produzia arquivo quebrado**
 
-Se o administrador colocasse o texto `EXPORT MODAL` ou `FIM EXPORT MODAL` em qualquer campo do Visual Builder (título, rodapé, etc.), o Quine Engine ao fazer Export de User interpretava esse texto como um marcador de código e removia a secção HTML correspondente do arquivo exportado. O resultado era um arquivo que abria sem o modal de exportação. A função `sanitizeForQuine()` já protegia outros marcadores (`ADMIN_*`) mas não estes dois. Adicionada proteção por zero-width space nos dois marcadores em falta.
+Se o administrador colocasse o texto `EXPORT MODAL` ou `FIM EXPORT MODAL` em qualquer campo do Visual Builder (título, rodapé, etc.), o Quine Engine ao fazer Export de User interpretava esse texto como um marcador de código e removia a seção HTML correspondente do arquivo exportado. O resultado era um arquivo que abria sem o modal de exportação. A função `sanitizeForQuine()` já protegia outros marcadores (`ADMIN_*`) mas não estes dois. Adicionada proteção por zero-width space nos dois marcadores em falta.
 
 **`restoreDoc` verificava apenas metade das listas na deduplicação — comportamento: nomes potencialmente inconsistentes após restauro**
 
@@ -398,7 +509,7 @@ Se o arquivo estivesse numa pasta chamada `Área de Trabalho`, `Documentação`,
 
 **Estado inicial em branco (Pristine State) — impacto: experiência mais limpa e previsível ao abrir**
 
-Até à V13, ao abrir a aplicação sem histórico existente, uma sessão era criada automaticamente e aparecia imediatamente no histórico (mesmo vazia). O utilizador via uma entrada `#0001` no histórico mesmo antes de fazer qualquer coisa. Agora a interface abre completamente em branco. A sessão só aparece no histórico no momento em que o utilizador interage pela primeira vez (cola uma imagem, escreve o nome do utilizador, etc.). Histórico limpo = mente limpa.
+Até à V13, ao abrir a aplicação sem histórico existente, uma sessão era criada automaticamente e aparecia imediatamente no histórico (mesmo vazia). O usuário via uma entrada `#0001` no histórico mesmo antes de fazer qualquer coisa. Agora a interface abre completamente em branco. A sessão só aparece no histórico no momento em que o usuário interage pela primeira vez (cola uma imagem, escreve o nome do usuário, etc.). Histórico limpo = mente limpa.
 
 **Bordas permanentes nos botões de captura — impacto: sem layout shift, interface mais estável**
 
@@ -408,9 +519,9 @@ Os botões "Adicionar Imagem" e "Adicionar Documento" passaram a ter uma borda c
 
 Os botões "Imagens em PDF" e "Imagens Separadas" (quando o modo ZIP está ativo) passaram a usar a classe `btn-zip-cta` com borda azul permanente. Antes, a borda desaparecia ao mover o cursor — o que criava inconsistência visual com os outros botões.
 
-**Deteção automática do tema do sistema — impacto: respeita a preferência do OS na primeira abertura**
+**Detecção automática do tema do sistema — impacto: respeita a preferência do OS na primeira abertura**
 
-Se o utilizador abre a aplicação pela primeira vez sem ter definido preferência de tema, a app passa a seguir o tema do sistema operativo (dark/light). Depois de o utilizador comutar manualmente, essa escolha fica guardada e sobrepõe-se à preferência do OS.
+Se o usuário abre a aplicação pela primeira vez sem ter definido preferência de tema, a app passa a seguir o tema do sistema operativo (dark/light). Depois de o usuário alternar manualmente, essa escolha fica guardada e sobrepõe-se à preferência do OS.
 
 ### Modificado
 
@@ -428,7 +539,7 @@ O chip selecionado passou a ter borda cinzenta permanente (que vai para azul no 
 
 **Auto-colapso da sidebar de histórico quando vazia — impacto: mais espaço disponível automaticamente**
 
-Quando o histórico está completamente vazio e o utilizador clica fora da sidebar, ela fecha sozinha. Antes ficava aberta mesmo sem conteúdo.
+Quando o histórico está completamente vazio e o usuário clica fora da sidebar, ela fecha sozinha. Antes ficava aberta mesmo sem conteúdo.
 
 **Espaçamento da left sidebar otimizado — impacto: menos espaço morto em monitores grandes**
 
@@ -442,7 +553,7 @@ Em telas com `max-width: 900px`, clicar/tocar num thumbnail de imagem só funcio
 
 **Sessão reutilizada ao reabrir a app — comportamento: estado "sujo" ao abrir em vez de interface limpa**
 
-Ao reabrir a aplicação, o `init()` verificava se havia uma sessão vazia no IndexedDB e reutilizava-a. O resultado era que dados da sessão anterior (nome do utilizador, configurações) podiam persistir indevidamente. Agora `init()` chama sempre `createSession()` de forma incondicional (exceto quando há uma sessão pendente explícita via `localStorage`).
+Ao reabrir a aplicação, o `init()` verificava se havia uma sessão vazia no IndexedDB e reutilizava-a. O resultado era que dados da sessão anterior (nome do usuário, configurações) podiam persistir indevidamente. Agora `init()` chama sempre `createSession()` de forma incondicional (exceto quando há uma sessão pendente explícita via `localStorage`).
 
 **Auto-save demorava 5 segundos após digitar — comportamento: primeiros caracteres podiam perder-se num crash**
 
@@ -450,11 +561,11 @@ O handler dos campos User e Equipamento marcava `isDirty=true` mas aguardava o i
 
 **Campos de texto não limpavam ao apagar sessão ativa — comportamento: texto fantasma visível após apagar**
 
-Ao apagar a sessão atualmente ativa, os campos User, Equipamento e Nome mantinham os valores no tela. Visualmente parecia que ainda havia dados de sessão, quando na verdade não havia sessão nenhuma. Os três campos passaram a ser zerados explicitamente no reset.
+Ao apagar a sessão atualmente ativa, os campos User, Equipamento e Nome mantinham os valores na tela. Visualmente parecia que ainda havia dados de sessão, quando na verdade não havia sessão nenhuma. Os três campos passaram a ser zerados explicitamente no reset.
 
 **Nova sessão criada automaticamente após apagar — comportamento: apagar a última sessão criava imediatamente uma nova**
 
-Após apagar a sessão ativa, o motor criava automaticamente uma nova sessão vazia que aparecia imediatamente no histórico. O utilizador que apagou a última sessão intencionalmente ficava com `#0001` de volta no histórico sem ter pedido isso. A criação automática foi removida — o interface fica em branco e aguarda interação real.
+Após apagar a sessão ativa, o motor criava automaticamente uma nova sessão vazia que aparecia imediatamente no histórico. O usuário que apagou a última sessão intencionalmente ficava com `#0001` de volta no histórico sem ter pedido isso. A criação automática foi removida — o interface fica em branco e aguarda interação real.
 
 **Navegação automática ao apagar sessão ativa — comportamento: tela ficava vazio mesmo com sessões adjacentes**
 
@@ -480,7 +591,7 @@ O Visual Builder deixou de fechar ao clicar no backdrop (área escura fora do mo
 
 **Label "Qualidade PDF" clarificada — impacto: sem confusão sobre o que é comprimido**
 
-O label passou de `"Qualidade PDF (JPEG)"` para `"Qualidade do PDF"`. A descrição foi atualizada para explicar que as imagens PNG originais são convertidas para JPEG internamente *apenas durante a geração do PDF* — os arquivos originais na sessão ficam sempre em PNG. Vários utilizadores confundiam esta compressão com uma degradação permanente dos originais.
+O label passou de `"Qualidade PDF (JPEG)"` para `"Qualidade do PDF"`. A descrição foi atualizada para explicar que as imagens PNG originais são convertidas para JPEG internamente *apenas durante a geração do PDF* — os arquivos originais na sessão ficam sempre em PNG. Vários usuários confundiam esta compressão com uma degradação permanente dos originais.
 
 ---
 
@@ -496,7 +607,7 @@ Ao clicar no botão ZIP quando há imagens na sessão, a interface revela dois b
 
 **ReferenceError no modal de cópia de texto — comportamento: botão Copiar falhava silenciosamente**
 
-Um erro de referência a variável (`ReferenceError`) no bloco `catch` do modal de cópia de texto fazia com que, se a cópia falhasse, o código de recuperação também falhasse. O utilizador via o botão reagir mas nada acontecia e nenhuma mensagem de erro aparecia. Corrigido com referência correta ao elemento de botão.
+Um erro de referência a variável (`ReferenceError`) no bloco `catch` do modal de cópia de texto fazia com que, se a cópia falhasse, o código de recuperação também falhasse. O usuário via o botão reagir mas nada acontecia e nenhuma mensagem de erro aparecia. Corrigido com referência correta ao elemento de botão.
 
 **Purge baseado na data errada — comportamento: sessões ativas eram apagadas prematuramente**
 
@@ -522,7 +633,7 @@ Pressionar Escape com o modo de anotação ativo e uma ferramenta de desenho sel
 
 **Motor de zoom com física "zoom-to-pointer" — impacto: experiência de visualização fluida e natural**
 
-O visualizador de imagens foi reescrito do zero. O zoom com scroll/roda do rato passa a centrar-se exatamente no ponto onde o cursor está — se amplia o canto superior direito, é esse canto que fica no centro. Antes o zoom centrava-se sempre no centro da imagem, forçando o utilizador a fazer pan depois de cada zoom. Limites de 20% a 1000%. Barra de controlo flutuante com glassmorphism que aparece apenas quando o zoom é diferente de 100%.
+O visualizador de imagens foi reescrito do zero. O zoom com scroll/roda do mouse passa a centrar-se exatamente no ponto onde o cursor está — se amplia o canto superior direito, é esse canto que fica no centro. Antes o zoom centrava-se sempre no centro da imagem, forçando o usuário a fazer pan depois de cada zoom. Limites de 20% a 1000%. Barra de controlo flutuante com glassmorphism que aparece apenas quando o zoom é diferente de 100%.
 
 **Modal de histórico centralizado em mobile — impacto: uso com o polegar muito mais fácil em smartphones**
 
@@ -530,7 +641,7 @@ Em telas pequenos (`max-width: 900px`), o histórico de sessões passou de drawe
 
 **Body scroll lock no modal de histórico mobile — impacto: sem rolar o fundo acidentalmente**
 
-Ao abrir o histórico em mobile, `document.body.overflow = 'hidden'` previne que o conteúdo principal role enquanto o utilizador navega no modal. Ao fechar, o scroll é restaurado.
+Ao abrir o histórico em mobile, `document.body.overflow = 'hidden'` previne que o conteúdo principal role enquanto o usuário navega no modal. Ao fechar, o scroll é restaurado.
 
 **Rótulos personalizáveis no Visual Builder — impacto: o CE funciona para qualquer domínio, não apenas suporte técnico**
 
@@ -538,7 +649,7 @@ Adicionados dois novos tokens (`TOKEN_USER_LABEL`, `TOKEN_EQUIP_LABEL`) e dois c
 
 **Nomeação cronológica de sessões (#0001, #0002...) — impacto: histórico ordenado e sem ambiguidade**
 
-Sessões sem nome digitado pelo utilizador passaram de `Sessão-1` para `#0001`, `#0002`, etc. O formato com zeros à esquerda garante ordenação alfabética correta em qualquer sistema — `#0009` vem antes de `#0010`, ao contrário de `Sessão-9` vs `Sessão-10`.
+Sessões sem nome digitado pelo usuário passaram de `Sessão-1` para `#0001`, `#0002`, etc. O formato com zeros à esquerda garante ordenação alfabética correta em qualquer sistema — `#0009` vem antes de `#0010`, ao contrário de `Sessão-9` vs `Sessão-10`.
 
 ### Corrigido
 
@@ -548,7 +659,7 @@ Em algumas versões do Edge e browsers baseados em WebKit, `DataTransferItemList
 
 **Eventos fantasma bloqueavam a interface em mobile — comportamento: clicar na grelha de imagens mudava de sessão**
 
-O `#sb-content` (a lista de sessões, invisível quando a sidebar está fechada) tinha `pointer-events: auto` mesmo quando não estava visível. Em mobile, a camada invisível intercetava cliques sobre a grelha de imagens e ativava sessões no histórico sem o utilizador saber. Corrigido: `pointer-events: auto` apenas quando o modal está aberto (`.mobile-open`).
+O `#sb-content` (a lista de sessões, invisível quando a sidebar está fechada) tinha `pointer-events: auto` mesmo quando não estava visível. Em mobile, a camada invisível intercetava cliques sobre a grelha de imagens e ativava sessões no histórico sem o usuário saber. Corrigido: `pointer-events: auto` apenas quando o modal está aberto (`.mobile-open`).
 
 ---
 
@@ -588,9 +699,9 @@ Adicionada metatag CSP no `<head>` que restringe quais scripts e estilos podem s
 
 A ferramenta de texto no anotador usava `prompt()` — o popup nativo do browser que congela toda a interface e tem estilo diferente em cada browser. Substituído por um mini-modal interno (`#ann-text-overlay`) com estilo consistente, foco automático, e suporte a Enter/Escape.
 
-**`TOKEN_DEBUG_MODE` — impacto: logs de debug invisíveis para utilizadores finais**
+**`TOKEN_DEBUG_MODE` — impacto: logs de debug invisíveis para usuários finais**
 
-Adicionado token que controla se `SysLogger` escreve na consola do browser. Em exports de User, este token é automaticamente definido como `false` — os utilizadores finais nunca veem logs técnicos na consola.
+Adicionado token que controla se `SysLogger` escreve na consola do browser. Em exports de User, este token é automaticamente definido como `false` — os usuários finais nunca veem logs técnicos na consola.
 
 ### Corrigido
 
@@ -622,7 +733,7 @@ A sessão ativa na sidebar passou a ter fundo `var(--bg)` (ligeiramente diferent
 
 **Persistência da sidebar aberta entre sessões — impacto: navegação mais rápida entre sessões**
 
-Ao clicar numa sessão diferente no histórico, a sidebar permanece aberta. Antes fechava automaticamente a cada navegação, forçando o utilizador a reabri-la para cada mudança de sessão.
+Ao clicar numa sessão diferente no histórico, a sidebar permanece aberta. Antes fechava automaticamente a cada navegação, forçando o usuário a reabri-la para cada mudança de sessão.
 
 ### Corrigido
 
