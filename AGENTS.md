@@ -457,7 +457,7 @@ A única proteção é exportar em PDF ou ZIP o que importa: não há cópia de 
 ## 5. Fechar uma versão
 
 1. Troque `## [Unreleased]` por `## [X.Y.Z] - AAAA-MM-DD`.
-2. Atualize a versão nas cópias que o `validate.sh` confere: a linha "Versão" do README e, no HTML, o comentário `<!-- VISUAL BUILDER MODAL (X.Y.Z) -->`, o selo `>X.Y.Z</span>` do Visual Builder e o `SysLogger.info('Capture Engine X.Y.Z Ready')`. Gere de novo o `docs/images/admin-mode.png`, que mostra o número da versão, com o `gerar.py`.
+2. Atualize a versão nas cópias que o `validate.sh` confere: a linha "Versão" do README e, no HTML, o comentário `<!-- VISUAL BUILDER MODAL (X.Y.Z) -->`, o selo `>X.Y.Z</span>` do Visual Builder e o `SysLogger.info('Capture Engine X.Y.Z Ready')`. Gere de novo o `docs/images/admin-mode.svg` e o `-dark.svg`, que mostram o número da versão, com o `gerar.py`.
 3. Execute o `bash ../referencia/projetos/capture-engine/validate.sh .`, que deve dar 0 FAIL.
 4. Faça o teste no navegador da lista abaixo, com o "Teste do Export User", e escreva o resultado na entrada do changelog.
 5. Faça o commit `docs(changelog): versão X.Y.Z`.

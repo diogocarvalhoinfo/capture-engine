@@ -4,7 +4,13 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
-## [Unreleased]
+## [29.14.1] - 2026-11-29
+
+As imagens anotadas do README ficam nítidas em qualquer tela e em qualquer zoom, e a imagem do editor fica no lugar do GIF.
+
+Teste do Export User (`AGENTS.md`, seção 5): o `exportuser.py` da referência exportou as cópias Admin e User no Edge 158 e as abriu por `file://`: 12 PASS e 0 FAIL. A User abriu sem erro no console e sem o painel de administração; a Admin mostra a versão 29.14.1.
+
+Teste no navegador (`AGENTS.md`, seção 5): os itens de arrasto, zoom, telas estreitas e downloads passaram no Edge 158 do Playwright, com o `secao5.py` da referência (28 PASS). Só a versão mudou no HTML.
 
 ### Modificado
 
