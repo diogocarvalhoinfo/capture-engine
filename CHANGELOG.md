@@ -14,6 +14,8 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 - **A barra das abas do Visual Builder fica parada ao trocar de aba.** O painel ficava centrado na tela, e cada aba tem outra altura. A barra mudava de lugar até 145 px no notebook e 205 px no telefone, e o clique seguinte caía fora da aba. Agora o painel fica preso perto do topo, e só a altura muda, para baixo. (F-0259)
   - Teste do `fluxos.py` nos 4 navegadores, em 1536 × 777, 1280 × 633, 390 × 844 e 360 × 800.
+- **As abas do Visual Builder dizem qual está aberta.** Elas tinham o papel de aba, mas não o estado: um leitor de tela não dizia qual estava aberta, e as setas não trocavam a aba (WCAG 4.1.2). Agora cada aba tem o `aria-selected` e aponta para o painel dela. As setas, o Home e o End trocam a aba, e só a aba aberta fica na ordem do Tab. (F-0260)
+  - Teste do `fluxos.py` nos 4 navegadores. Não foi testado com um leitor de tela.
 
 ## [29.14.1] - 2026-11-29
 

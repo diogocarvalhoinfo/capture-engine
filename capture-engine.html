@@ -4426,15 +4426,15 @@
         </div>
         <p class="sb-subtitle">Preferências da interface</p>
       </div>
-      <div class="sb-tabs" role="tablist">
-        <div class="sb-tab active" role="tab" tabindex="0" onclick="switchVbTab(0)">Interface</div>
-        <div class="sb-tab" role="tab" tabindex="0" onclick="switchVbTab(1)">Histórico</div>
-        <div class="sb-tab" role="tab" tabindex="0" onclick="switchVbTab(2)">Captura</div>
-        <div class="sb-tab" role="tab" tabindex="0" onclick="switchVbTab(3)">Manutenção</div>
+      <div class="sb-tabs" role="tablist" aria-label="Visual Builder">
+        <div class="sb-tab active" role="tab" tabindex="0" id="vb-tabbtn-0" aria-selected="true" aria-controls="vb-tab-0" onclick="switchVbTab(0)">Interface</div>
+        <div class="sb-tab" role="tab" tabindex="-1" id="vb-tabbtn-1" aria-selected="false" aria-controls="vb-tab-1" onclick="switchVbTab(1)">Histórico</div>
+        <div class="sb-tab" role="tab" tabindex="-1" id="vb-tabbtn-2" aria-selected="false" aria-controls="vb-tab-2" onclick="switchVbTab(2)">Captura</div>
+        <div class="sb-tab" role="tab" tabindex="-1" id="vb-tabbtn-3" aria-selected="false" aria-controls="vb-tab-3" onclick="switchVbTab(3)">Manutenção</div>
       </div>
 
       <!-- TAB 0: INTERFACE -->
-      <div class="sb-content-tab active" id="vb-tab-0">
+      <div class="sb-content-tab active" id="vb-tab-0" role="tabpanel" aria-labelledby="vb-tabbtn-0">
         <div class="sb-row">
           <div class="sb-info">
             <div class="sb-row-title">Cor principal</div>
@@ -4508,7 +4508,7 @@
       </div>
 
       <!-- TAB 1: HISTÓRICO -->
-      <div class="sb-content-tab" id="vb-tab-1">
+      <div class="sb-content-tab" id="vb-tab-1" role="tabpanel" aria-labelledby="vb-tabbtn-1">
         <div class="sb-row">
           <div class="sb-info">
             <div class="sb-row-title">Primeiro campo</div>
@@ -4542,7 +4542,7 @@
       </div>
 
       <!-- TAB 2: CAPTURA -->
-      <div class="sb-content-tab" id="vb-tab-2">
+      <div class="sb-content-tab" id="vb-tab-2" role="tabpanel" aria-labelledby="vb-tabbtn-2">
         <div class="sb-row">
           <div class="sb-info">
             <div class="sb-row-title">Qualidade do PDF</div>
@@ -4571,7 +4571,7 @@
       </div>
 
       <!-- TAB 3: MANUTENÇÃO -->
-      <div class="sb-content-tab" id="vb-tab-3">
+      <div class="sb-content-tab" id="vb-tab-3" role="tabpanel" aria-labelledby="vb-tabbtn-3">
         <div class="sb-row">
           <div class="sb-info">
             <div class="sb-row-title">Limpeza automática</div>
@@ -8258,7 +8258,9 @@
 
 
       /* ═══ VB TAB SWITCH ═══ */
-      window.switchVbTab = function (n) { document.querySelectorAll('.sb-content-tab').forEach((t, i) => { t.classList.toggle('active', i === n) }); document.querySelectorAll('.sb-tab').forEach((t, i) => { t.classList.toggle('active', i === n) }) };
+      window.switchVbTab = function (n) { document.querySelectorAll('.sb-content-tab').forEach((t, i) => { t.classList.toggle('active', i === n) }); document.querySelectorAll('.sb-tab').forEach((t, i) => { t.classList.toggle('active', i === n); t.setAttribute('aria-selected', i === n); t.tabIndex = i === n ? 0 : -1 }) };
+      /* The tabs follow the tabs pattern of the WAI-ARIA: the arrows, Home and End move to another tab, and only the open tab is in the Tab order (F-0260) */
+      document.querySelector('#vb-overlay .sb-tabs')?.addEventListener('keydown', e => { const tabs = [...e.currentTarget.querySelectorAll('[role="tab"]')], i = tabs.indexOf(document.activeElement); if (i < 0) return; const k = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); window.switchVbTab(k); tabs[k].focus() });
 
       /* ═══ COLOR ENGINE ═══ */
       function updateThemeColor() {
