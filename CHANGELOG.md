@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Modificado
+
+- **As imagens anotadas do README ficam nítidas em qualquer tela e em qualquer zoom (D-0235).** A visão geral, o Visual Builder e a imagem nova do editor saem em SVG vetorial, pelo gerador da referência (D-0071 de lá). A imagem do editor, com a seta desenhada, fica no lugar do GIF, que a referência tirou do método (D-0072 de lá). Impacto: as 6 imagens têm de 241 KB a 470 KB cada uma, cerca de 2,2 MB no total, contra 800 KB dos PNG e dos GIF. O `validate.sh` completo precisa do `pymupdf`, e não mais do `ffmpeg`.
+
 ## [29.14.0] - 2026-11-26
 
 Áudio e vídeo tocam no visualizador, o espaço vazio tem um menu só para adicionar, e arquivos de muitos formatos aparecem com o nome e a visualização certos.

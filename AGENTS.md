@@ -153,8 +153,7 @@ A opção de cada conceito da pasta `padroes/` do repositório de referência:
 - Execute `bash ../referencia/projetos/capture-engine/validate.sh .` na pasta do projeto, antes de cada commit; precisa dar 0 FAIL. No Windows, use o Git Bash ou o WSL. O `--rapido`, depois do `.`, pula os testes de fluxo. (D-0084, D-0196)
 - O `validate.sh` completo precisa destes programas (D-0084):
   - o Bash: no Windows, o Git Bash ou o WSL;
-  - o Python 3 com `playwright`, `pillow`, `fonttools` e `brotli`, os navegadores do `python -m playwright install` e o Edge e o Chrome instalados;
-  - o `ffmpeg`, para o `gif.py`;
+  - o Python 3 com `playwright`, `pillow`, `pymupdf`, `fonttools` e `brotli`, os navegadores do `python -m playwright install` e o Edge e o Chrome instalados;
   - o Node.js 22.12 ou mais novo, com o `npx`, para a sintaxe, o Export User e o stylelint;
   - o clone do repositório de referência na pasta `referencia`, ao lado do projeto, onde fica o `validate.sh`.
 - Um `[SKIP]` não é um PASS: o check não executou. Antes de um commit, só o check 30 pode sair como SKIP, e só com `--rapido`.
@@ -737,6 +736,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 - **D-0233:** na nota criada pelo menu, o ✓ grava o texto e fecha a nota. Antes, a nota voltava para a leitura, e era preciso fechá-la. Uma nota já feita, aberta pelo "Editar", continua voltando para a leitura depois do ✓. Origem: o dono, em 26 de novembro de 2026.
 
 - **D-0234:** áudio e vídeo abrem no player do próprio navegador, no visualizador de documentos, como o PDF (D-0130). Valem MP3, WAV, OGG, OPUS, M4A, AAC, FLAC, WEBA, MP4, M4V, WEBM, OGV e MOV, ou um tipo de áudio ou de vídeo. O vídeo ocupa a área do visualizador, e o menu do arquivo ganha "Abrir". Um arquivo que o navegador não toca mantém o aviso de download. Fechar o visualizador para o som. Origem: o dono, em 26 de novembro de 2026, depois de ver o protótipo.
+- **D-0235:** as três imagens anotadas do README saem em SVG vetorial. A imagem do editor fica no lugar do GIF, com a seta desenhada, a Seta e o Descartar. É a regra da referência (D-0071 e D-0072 de lá): o PNG e o GIF borravam em uma TV 4K. A imagem do Visual Builder continua com a versão, refeita a cada versão. Custo: cerca de 2,2 MB de imagens no lugar de 800 KB. Origem: o dono, em 29 de novembro de 2026.
 
 ## 7. Pendentes
 

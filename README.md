@@ -31,8 +31,8 @@ Ferramenta para capturar, organizar e exportar imagens e documentos como evidên
 
 ## 1. O que é
 
-<!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/overview.png; preparo=capture-engine-overview -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png"><img src="docs/images/overview.png" alt="Primeira tela do Capture Engine em uso, com a identificação, a exportação, as imagens, os documentos, o histórico e os removidos anotados"></picture>
+<!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/overview.svg; preparo=capture-engine-overview -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.svg"><img src="docs/images/overview.svg" alt="Primeira tela do Capture Engine em uso, com a identificação, a exportação, as imagens, os documentos, o histórico e os removidos anotados"></picture>
 
 1. **Identificação**: os campos "Quem" e "O que" dão o nome à sessão. <!-- anotação: alvo=#id-section-wrap; lado=esquerda; ponto=0,0.5 -->
 2. **Exportar**: gera um PDF com o que está em Imagens, ou um ZIP com imagens e documentos. <!-- anotação: alvo=#export-section; lado=esquerda; ponto=0,0.5 -->
@@ -173,15 +173,17 @@ Um clique em uma imagem abre o visualizador. O título é o nome com a extensão
 | Trocar de imagem | As setas nas laterais, ou as teclas ← e → |
 | Fechar | O ✕, ou um clique fora da imagem com o zoom em 100% |
 
-<!-- gif: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/annotation-arrow.gif; preparo=capture-engine-editor-arrow; recorte=#img-modal-img, #img-modal-default-actions; passos=clicar #ann-toggle | clicar .ann-btn[data-tool=arrow] | arrastar #ann-canvas 18%,59% 31%,44% -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/annotation-arrow-dark.gif"><img src="docs/images/annotation-arrow.gif" alt="Editor de anotação: no visualizador, o Editar abre as ferramentas; com a Seta, uma seta vermelha é desenhada até o arquivo selecionado em uma captura"></picture>
-
-O GIF mostra o "Editar" abrindo as ferramentas e a Seta desenhada por um arrasto.
-
 - O editor tem 8 ferramentas (desenho livre, retângulo, círculo, seta, marca-texto, texto, selecionar e recortar) e o botão Girar 90°.
 - A barra tem também 8 cores e a "Outra cor", "Diminuir" e "Aumentar" para a espessura, "Desfazer", "Refazer", "Descartar alterações" e "Aplicar alterações".
 - Um clique na ferramenta já escolhida abre as opções dela, como "Preenchido" e "Desfocado" no retângulo.
 - "Aplicar alterações" grava as anotações na imagem. O original continua guardado, e o "Desfazer" volta a ele ao reabrir a imagem.
+
+<!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/annotation-editor.svg; preparo=capture-engine-editor; recorte=#img-modal-img, #img-modal-ann-actions -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/annotation-editor-dark.svg"><img src="docs/images/annotation-editor.svg" alt="Editor de anotação aberto em uma captura, com uma seta vermelha até o arquivo selecionado, a ferramenta Seta e o Descartar anotados"></picture>
+
+1. **A seta desenhada**: um arrasto sobre a imagem desenha a seta. <!-- anotação: alvo=#ann-canvas; lado=esquerda; ponto=0.245,0.515 -->
+2. **Seta**: a ferramenta, depois de "Editar" no visualizador. <!-- anotação: alvo=.ann-btn[data-tool=arrow]; lado=baixo; ponto=0.5,1 -->
+3. **Descartar alterações**: fecha o editor sem gravar as anotações. <!-- anotação: alvo=#ann-cancel; lado=baixo; ponto=0.5,1 -->
 
 <details>
 <summary>Opções das ferramentas</summary>
@@ -272,8 +274,8 @@ Quem administra muda o nome, as cores, os campos e o rodapé, e exporta uma cóp
 
 Para sair do modo administrador, clique 3 vezes no logotipo em menos de 1 segundo, ou feche o Visual Builder pelo ✕. O modo não continua ativo depois de fechar a ferramenta.
 
-<!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/admin-mode.png; preparo=capture-engine-admin-mode; recorte=#vb-overlay .sb-modal -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-mode-dark.png"><img src="docs/images/admin-mode.png" alt="Visual Builder aberto na aba Histórico, com as abas, o interruptor e o rótulo do segundo campo anotados"></picture>
+<!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/admin-mode.svg; preparo=capture-engine-admin-mode; recorte=#vb-overlay .sb-modal -->
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-mode-dark.svg"><img src="docs/images/admin-mode.svg" alt="Visual Builder aberto na aba Histórico, com as abas, o interruptor e o rótulo do segundo campo anotados"></picture>
 
 1. **Abas**: Interface, Histórico, Captura e Manutenção. <!-- anotação: alvo=.sb-tabs; lado=direita; ponto=1,0.5 -->
 2. **Interruptor**: o de cada campo o mostra ou esconde na barra lateral. <!-- anotação: alvo=label:has(#cfg-show-pc); lado=direita; ponto=1,0.5 -->
@@ -435,7 +437,7 @@ capture-engine/
 ├── design-tokens.md      ← o nome e o valor de cada token visual
 ├── .gitattributes        ← fim de linha LF em qualquer computador
 ├── .gitignore            ← pastas locais de ferramentas de IA fora do git
-├── docs/images/          ← imagens, GIF, cartões e diagramas deste README
+├── docs/images/          ← imagens, cartões e diagramas deste README
 └── LICENSE               ← licença MIT
 ```
 
