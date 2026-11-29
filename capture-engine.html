@@ -1912,6 +1912,16 @@
       transform: scale(1)
     }
 
+    /* The Visual Builder keeps its top in place, and a tab of another height grows or shrinks only downward: the tab bar
+       does not move under the pointer (F-0259) */
+    #vb-overlay {
+      align-items: flex-start
+    }
+
+    #vb-overlay .sb-modal {
+      margin-top: min(calc(var(--spacing) * 16), 7.5vh)
+    }
+
     .sb-close {
       position: absolute;
       top: 18px;

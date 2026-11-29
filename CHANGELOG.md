@@ -10,6 +10,11 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 - **O texto do `design-tokens.md` e do `AGENTS.md` sai sem travessão (referência D-0073).** Os 18 travessões do texto corrido viram dois-pontos, vírgula ou parênteses, e a nota "não é um título, é um nome de arquivo" diz só o que o campo mostra. As duas decisões antigas com travessão (D4 e D7) ficam como estão, e as tabelas mantêm o travessão como célula vazia.
 
+### Corrigido
+
+- **A barra das abas do Visual Builder fica parada ao trocar de aba.** O painel ficava centrado na tela, e cada aba tem outra altura. A barra mudava de lugar até 145 px no notebook e 205 px no telefone, e o clique seguinte caía fora da aba. Agora o painel fica preso perto do topo, e só a altura muda, para baixo. (F-0259)
+  - Teste do `fluxos.py` nos 4 navegadores, em 1536 × 777, 1280 × 633, 390 × 844 e 360 × 800.
+
 ## [29.14.1] - 2026-11-29
 
 As imagens anotadas do README ficam nítidas em qualquer tela e em qualquer zoom, e a imagem do editor fica no lugar do GIF.
