@@ -111,7 +111,7 @@ Algumas cores ficam escritas como valor no `capture-engine.html` e no `index.htm
 | `#35a800` `#ffd82b` | `stop-color` do gradiente `#ce_accent`, no logotipo SVG | Um `stop-color` com custom property não funciona da mesma forma em todos os navegadores. |
 | `#000000` | `<meta name="theme-color">` e `<meta name="msapplication-TileColor">` | O navegador lê as metatags antes de o CSS existir. |
 
-> **Regra para quem edita:** acrescentar uma cor literal nova **fora** desta tabela é violação do contrato. Se for genuinamente necessária, acrescente aqui a linha com a justificação — caso contrário, use um token.
+> **Regra para quem edita:** acrescentar uma cor literal nova **fora** desta tabela é violação do contrato. Se for genuinamente necessária, acrescente aqui a linha com a justificação. Caso contrário, use um token.
 
 > **Como verificar que esta tabela continua completa.** Uma versão anterior listava 5 categorias, e o código tinha 9. A lacuna sobreviveu a duas auditorias, porque ninguém comparou as duas listas com um comando. O comando abaixo faz essa comparação e deve devolver vazio:
 
@@ -123,12 +123,12 @@ echo "declaradas e ja sem uso:";    comm -13 <(echo "$CODIGO") <(echo "$DOC")
 ```
 
 > **As duas direções importam.** A primeira detecta cor nova não declarada; a segunda detecta entradas que ficaram para
-> trás quando o código mudou — e sem ela a tabela apodrece sem ninguém dar por isso. Ambas devem devolver vazio.
+> trás quando o código mudou, e sem ela a tabela apodrece sem ninguém dar por isso. Ambas devem devolver vazio.
 > O comando lê também o `index.html` desde a D70: é o outro arquivo distribuído. As cores dele são tokens do seu próprio `:root`, porque ele redireciona antes de a aplicação existir.
 >
-> O `grep -v` precisa filtrar **linhas**, antes de extrair as cores — as declarações de custom property (uma linha do tipo `--color-background: <hex>`) definem a paleta e não são exceções. Filtrar depois da extração não faz nada, porque nessa altura já não há contexto de linha para casar.
+> O `grep -v` precisa filtrar **linhas**, antes de extrair as cores: as declarações de custom property (uma linha do tipo `--color-background: <hex>`) definem a paleta e não são exceções. Filtrar depois da extração não faz nada, porque nessa altura já não há contexto de linha para casar.
 >
-> **Não escrever cores literais nesta seção fora da tabela** (D70). O comando abaixo lê a seção inteira: um hex citado em uma nota explicativa passa a contar como exceção declarada. Foi assim que uma cor do modo escuro — que só existia no texto a explicar o comando, e nunca no código — ficou declarada como exceção. **Esta própria nota já reincidiu uma vez**: escrevê-la citando o hex voltava a poluir o comando. Se precisar de referir uma cor aqui, descreva-a; não a escreva.
+> **Não escrever cores literais nesta seção fora da tabela** (D70). O comando abaixo lê a seção inteira: um hex citado em uma nota explicativa passa a contar como exceção declarada. Foi assim que uma cor do modo escuro (que só existia no texto a explicar o comando, e nunca no código) ficou declarada como exceção. **Esta própria nota já reincidiu uma vez**: escrevê-la citando o hex voltava a poluir o comando. Se precisar de referir uma cor aqui, descreva-a; não a escreva.
 >
 > Qualquer linha devolvida é uma cor no código que esta seção não declara.
 
@@ -301,10 +301,10 @@ Estes tokens estão declarados como `const` no topo do IIFE do JavaScript. São 
 ### Notas sobre tokens específicos
 
 **`TOKEN_TITLE_END` (adicionado na V23):**
-Terceira parte do título da aplicação. Renderizado como `<span id="ui-title-end">` com `font-weight: 600`. A cor é controlada por `TOKEN_TITLE_END_COLOR` (vazio = herda cor do texto). Espaços entre partes do título são manuais — incluir no valor do token.
+Terceira parte do título da aplicação. Renderizado como `<span id="ui-title-end">` com `font-weight: 600`. A cor é controlada por `TOKEN_TITLE_END_COLOR` (vazio = herda cor do texto). Espaços entre partes do título são manuais: ficam no valor do token.
 
 **`TOKEN_ACCENT_FG_OVERRIDE` (vazio = automático):**
-Quando vazio (`''`), o motor calcula automaticamente se o texto sobre a cor principal deve ser branco ou preto. O algoritmo usado é **YIQ** — uma ponderação perceptual dos canais RGB calibrada para a sensibilidade do olho humano:
+Quando vazio (`''`), o motor calcula automaticamente se o texto sobre a cor principal deve ser branco ou preto. O algoritmo usado é o **YIQ**, uma ponderação perceptual dos canais RGB calibrada para a sensibilidade do olho humano:
 
 ```
 yiq = (R × 299 + G × 587 + B × 114) / 1000
@@ -315,15 +315,15 @@ yiq < 128  →  texto branco (#ffffff)
 O limiar 128 divide a escala 0–255 ao meio. Em cores claras, o texto automático é escuro, e o contraste pode ficar abaixo do WCAG AA (4.5:1 para texto normal). Exemplos: amarelo `#eab308` (yiq ≈ 176), ciano `#06b6d4` (yiq ≈ 133), laranja `#f97316` (yiq ≈ 145). Nestes casos, preencher `TOKEN_ACCENT_FG_OVERRIDE` com a cor desejada. Preencher apenas se o cálculo automático não produzir o contraste desejado.
 
 **`TOKEN_USER_LABEL` e `TOKEN_EQUIP_LABEL` (vazio = padrão visual):**
-Um valor vazio significa "usar o padrão visual" (`Quem` / `O que`). O Visual Builder mostra estes termos no próprio campo. Se o administrador não os edita (`_vbLabelDirty`), o export mantém o token em `''`. Exportar sem editar estes campos preserva a flexibilidade — o motor usa o padrão correto conforme o contexto. A flag `_vbLabelDirty` controla se o admin editou ativamente estes campos.
+Um valor vazio significa "usar o padrão visual" (`Quem` / `O que`). O Visual Builder mostra estes termos no próprio campo. Se o administrador não os edita (`_vbLabelDirty`), o export mantém o token em `''`. Exportar sem editar estes campos preserva a flexibilidade: o motor usa o padrão correto conforme o contexto. A flag `_vbLabelDirty` controla se o admin editou ativamente estes campos.
 
 **`TOKEN_JPEG_QUALITY` (0.70 a 0.95):**
-Afeta apenas a geração do PDF — os originais ficam na sessão no formato em que foram capturados. Valores abaixo de 0.70 produzem artefatos JPEG visíveis em capturas de tela com texto. Valores acima de 0.95 aumentam o tamanho do PDF sem benefício visual perceptível.
+Afeta apenas a geração do PDF: os originais ficam na sessão no formato em que foram capturados. Valores abaixo de 0.70 produzem artefatos JPEG visíveis em capturas de tela com texto. Valores acima de 0.95 aumentam o tamanho do PDF sem benefício visual perceptível.
 
-> **Clamp automático no Visual Builder:** O VB aplica `Math.min(0.95, Math.max(0.70, rawJq / 100))` ao valor digitado — valores fora do intervalo são silenciosamente corrigidos para o limite mais próximo. A edição manual direta do token no código-fonte não tem este guard. Comportamento com valores fora de `[0.70, 0.95]` editados diretamente: o valor é passado sem clamp para `canvas.toBlob(type, quality)`. Pelo padrão HTML, um valor fora de `[0, 1]` faz o navegador usar a qualidade padrão (em geral ~0.92). Um valor em `[0, 1]`, mas fora de `[0.70, 0.95]`, é aceito sem erro e produz os artefatos ou o desperdício de espaço descritos acima.
+> **Clamp automático no Visual Builder:** O VB aplica `Math.min(0.95, Math.max(0.70, rawJq / 100))` ao valor digitado: valores fora do intervalo são silenciosamente corrigidos para o limite mais próximo. A edição manual direta do token no código-fonte não tem este guard. Comportamento com valores fora de `[0.70, 0.95]` editados diretamente: o valor é passado sem clamp para `canvas.toBlob(type, quality)`. Pelo padrão HTML, um valor fora de `[0, 1]` faz o navegador usar a qualidade padrão (em geral ~0.92). Um valor em `[0, 1]`, mas fora de `[0.70, 0.95]`, é aceito sem erro e produz os artefatos ou o desperdício de espaço descritos acima.
 
 **`TOKEN_MAX_IMG_DIMENSION` (0 = sem limite):**
-Afeta **apenas a geração do PDF**, tal como `TOKEN_JPEG_QUALITY`. Se definido (ex: `1920`), qualquer imagem com dimensão superior é reduzida ao gerar o PDF, preservando a proporção. É lido em um único ponto do código — `imgToJPEG()`, chamada exclusivamente por `generatePDF()`.
+Afeta **apenas a geração do PDF**, tal como `TOKEN_JPEG_QUALITY`. Se definido (ex: `1920`), qualquer imagem com dimensão superior é reduzida ao gerar o PDF, preservando a proporção. É lido em um único ponto do código, a `imgToJPEG()`, chamada exclusivamente por `generatePDF()`.
 
 > [!IMPORTANT]
 > **Este token não reduz o armazenamento.**
@@ -331,7 +331,7 @@ Afeta **apenas a geração do PDF**, tal como `TOKEN_JPEG_QUALITY`. Se definido 
 >
 > Até a V26, esta seção afirmava que a imagem era "redimensionada antes de ser armazenada", e a seção 9 do README recomendava o token como forma de prevenir perda de dados por quota. Ambas as afirmações eram falsas: um administrador que o configurasse para esse fim não obtinha redução nenhuma, e continuava exposto à perda que o conselho pretendia evitar. Corrigiu-se a documentação, e não o código. Redimensionar na captura destruiria o original, e em uma ferramenta de coleta de provas isso é perda de evidência.
 
-> **Comportamento sem-op:** Se a imagem já tiver ambas as dimensões iguais ou inferiores ao limite configurado, nenhum redimensionamento ocorre — a imagem entra no PDF tal como está.
+> **Comportamento sem-op:** Se a imagem já tiver ambas as dimensões iguais ou inferiores ao limite configurado, nenhum redimensionamento ocorre, e a imagem entra no PDF tal como está.
 
 ### Como o Quine usa estes tokens
 
@@ -345,7 +345,7 @@ O padrão do valor precisa aceitar escapes. Um padrão que para no primeiro apó
 
 **Por isso, o formato exato deve seguir a sintaxe:**
 - `const` (não `let` ou `var`)
-- `TOKEN_NOME` *(placeholder — representa qualquer nome real de token, ex: `TOKEN_MAIN_COLOR`)*
+- `TOKEN_NOME` *(placeholder: representa qualquer nome real de token, ex: `TOKEN_MAIN_COLOR`)*
 - `=` (espaços à volta são suportados e recomendados para legibilidade)
 - `'valor'` (aspas simples, não duplas)
 
@@ -409,7 +409,7 @@ O padrão do valor precisa aceitar escapes. Um padrão que para no primeiro apó
 
 *A barra `#zoom-ui` usa um fundo translúcido: `--color-viewer-floating` e `backdrop-filter: blur(10px)`. Flutua sobre a imagem com texto sempre a `#fff` independentemente do conteúdo por baixo.*
 
-*O fechamento por clique no backdrop está bloqueado quando zoom > 100% — evita fechamentos acidentais durante o panning.*
+*O fechamento por clique no backdrop está bloqueado quando zoom > 100%, para evitar fechamentos acidentais durante o panning.*
 
 ### Modal de documento (`#text-modal-overlay`)
 
@@ -464,7 +464,7 @@ O padrão do valor precisa aceitar escapes. Um padrão que para no primeiro apó
 | Item de histórico — nome | `var(--text-xs)` (12px) | `400` | |
 | Item de histórico — data | `var(--text-caption)` (11px) | `400` | `--color-muted-foreground` |
 | Título de modal `.modal-title` | `var(--text-base)` (16px) | `600` | Centrado horizontalmente |
-| Campo de documento `.d-input` | `var(--text-control)` (13px) | `400` | **Sem negrito** — não é um título, é um nome de arquivo |
+| Campo de documento `.d-input` | `var(--text-control)` (13px) | `400` | **Sem negrito**: o campo mostra um nome de arquivo |
 | Legenda de imagem `.t-label` | `var(--text-caption)` (11px) | `400` | **Sem negrito** — discreta, não distrai da imagem |
 
 ---
@@ -489,14 +489,14 @@ A interface tem dois cortes principais de largura, em `rem` (D-0082). Há ainda 
 
 O corte `height <= 50rem` (800px) diminui a dica das zonas vazias: o ícone passa de 48px a 40px e o texto de `--text-sm` a `--text-control`. Não é um modo compacto: não muda nada da barra lateral.
 
-### `width <= 56.25rem` (900px) — tablets e telefones na horizontal
+### `width <= 56.25rem` (900px): tablets e telefones na horizontal
 
 - Layout muda de horizontal para vertical (painéis empilhados)
-- A sidebar de histórico (desktop: coluna lateral direita) transforma-se em um **modal centralizado** em vez de drawer lateral — aumenta a área de toque e facilita uso com o polegar
+- A sidebar de histórico (desktop: coluna lateral direita) transforma-se em um **modal centralizado** em vez de drawer lateral. A área de toque aumenta, e o polegar alcança tudo
 - O botão de histórico fica na barra de topo
 - `pointer-events: auto` e `touch-action: manipulation` garantem que 100% da superfície de cada card responde a toque
 
-### `width <= 30rem` (480px) — telefones na vertical
+### `width <= 30rem` (480px): telefones na vertical
 
 - Padding e margens reduzidos para maximizar área útil
 - Todos os elementos comprimem proporcionalmente
@@ -569,7 +569,7 @@ A sombra e o contorno não ocupam espaço, por isso o botão não muda de tamanh
 
 ### Tokens CSS do motor de reordenação
 
-Estas variáveis CSS controlam a aparência do placeholder de arrasto (o espaço vazio que aparece durante a reordenação de itens). **Requerem edição direta do `capture-engine.html`** — não são expostas no Visual Builder e não viajam com o Export (o Quine não substitui variáveis CSS, apenas tokens `TOKEN_*`).
+Estas variáveis CSS controlam a aparência do placeholder de arrasto (o espaço vazio que aparece durante a reordenação de itens). **Requerem edição direta do `capture-engine.html`**: não são expostas no Visual Builder e não viajam com o Export (o Quine não substitui variáveis CSS, apenas tokens `TOKEN_*`).
 
 | Token CSS | Valor padrão (via `color-mix`) | Descrição |
 |---|---|---|

@@ -490,7 +490,7 @@ A lista dos testes que pedem a aplicação aberta. O agente pode fazê-los com o
 
 **Editor de anotação:**
 - [ ] O desenho livre não pisca durante o traço
-- [ ] O traço salvo é igual ao que se viu na tela — sem arredondar, sem alisar e sem fechar o contorno sozinho
+- [ ] O traço salvo é igual ao que se viu na tela, sem arredondar, sem alisar e sem fechar o contorno sozinho
 - [ ] Curvas mantêm as quinas suaves depois de soltar (não ficam pontudas)
 - [ ] Retângulo, círculo e seta desenham por arrasto
 - [ ] Texto: o Enter abre uma linha nova; um clique fora ou "Aplicar alterações" grava; o Esc cancela. O clique duplo reabre o texto, e a cor, o negrito e o itálico mudam

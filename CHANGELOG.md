@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Modificado
+
+- **O texto do `design-tokens.md` e do `AGENTS.md` sai sem travessão (referência D-0073).** Os 18 travessões do texto corrido viram dois-pontos, vírgula ou parênteses, e a nota "não é um título, é um nome de arquivo" diz só o que o campo mostra. As duas decisões antigas com travessão (D4 e D7) ficam como estão, e as tabelas mantêm o travessão como célula vazia.
+
 ## [29.14.1] - 2026-11-29
 
 As imagens anotadas do README ficam nítidas em qualquer tela e em qualquer zoom, e a imagem do editor fica no lugar do GIF.
