@@ -4472,10 +4472,10 @@
             <div class="sb-row-desc">Cor de destaque da interface</div>
           </div>
           <div style="display:flex;gap:calc(var(--spacing) * 2);align-items:center">
-            <input type="text" class="hex-input" id="cfg-cor-hex" value="#e86b2e" maxlength="7" spellcheck="false">
+            <input type="text" class="hex-input" id="cfg-cor-hex" aria-label="Cor principal em HEX" value="#e86b2e" maxlength="7" spellcheck="false">
             <div class="swatch-wrap" id="wrap-cor-principal" title="Cor principal">
               <div class="swatch-bg" id="sw-accent-bg"></div>
-              <input type="color" id="cfg-cor-principal" value="#e86b2e">
+              <input type="color" id="cfg-cor-principal" aria-label="Cor principal" value="#e86b2e">
             </div>
           </div>
         </div>
@@ -4485,11 +4485,11 @@
             <div class="sb-row-desc">Automática, pelo contraste com a cor principal, ou escolhida à mão</div>
           </div>
           <div style="display:flex;gap:calc(var(--spacing) * 2);align-items:center">
-            <input type="text" class="hex-input" id="cfg-fg-hex" value="#ffffff" maxlength="7" spellcheck="false"
+            <input type="text" class="hex-input" id="cfg-fg-hex" aria-label="Cor do texto sobre destaque em HEX" value="#ffffff" maxlength="7" spellcheck="false"
               placeholder="Automático">
             <div class="swatch-wrap" id="wrap-cor-fg" title="Cor (duplo clique para Automático)">
               <div class="swatch-bg" id="sw-fg-bg"></div>
-              <input type="color" id="cfg-cor-fg" value="#ffffff">
+              <input type="color" id="cfg-cor-fg" aria-label="Cor do texto sobre destaque" value="#ffffff">
             </div>
           </div>
         </div>
@@ -4498,10 +4498,10 @@
             <div class="sb-row-title">Texto inicial</div>
           </div>
           <div style="display:flex;gap:calc(var(--spacing) * 2);align-items:center">
-            <input type="text" class="text-input-sm" id="cfg-title-start" value="Capture " placeholder="Capture " style="max-width:130px">
+            <input type="text" class="text-input-sm" id="cfg-title-start" aria-label="Texto inicial" value="Capture " placeholder="Capture " style="max-width:130px">
             <div class="swatch-wrap is-empty" id="wrap-cor-tstart" title="Cor (duplo clique para Automático)">
               <div class="swatch-bg" id="sw-tstart-bg"></div>
-              <input type="color" id="cfg-cor-tstart">
+              <input type="color" id="cfg-cor-tstart" aria-label="Cor do texto inicial">
             </div>
           </div>
         </div>
@@ -4510,10 +4510,10 @@
             <div class="sb-row-title">Texto em destaque</div>
           </div>
           <div style="display:flex;gap:calc(var(--spacing) * 2);align-items:center">
-            <input type="text" class="text-input-sm" id="cfg-title-accent" value="Engine" placeholder="Engine" style="max-width:130px">
+            <input type="text" class="text-input-sm" id="cfg-title-accent" aria-label="Texto em destaque" value="Engine" placeholder="Engine" style="max-width:130px">
             <div class="swatch-wrap is-empty" id="wrap-cor-taccent" title="Cor (duplo clique para Automático)">
               <div class="swatch-bg" id="sw-taccent-bg"></div>
-              <input type="color" id="cfg-cor-taccent">
+              <input type="color" id="cfg-cor-taccent" aria-label="Cor do texto em destaque">
             </div>
           </div>
         </div>
@@ -4523,10 +4523,10 @@
             <div class="sb-row-desc">Terceira parte do título (espaços manuais)</div>
           </div>
           <div style="display:flex;gap:calc(var(--spacing) * 2);align-items:center">
-            <input type="text" class="text-input-sm" id="cfg-title-end" value="" placeholder="" style="max-width:130px">
+            <input type="text" class="text-input-sm" id="cfg-title-end" aria-label="Texto final" value="" placeholder="" style="max-width:130px">
             <div class="swatch-wrap is-empty" id="wrap-cor-tend" title="Cor (duplo clique para Automático)">
               <div class="swatch-bg" id="sw-tend-bg"></div>
-              <input type="color" id="cfg-cor-tend">
+              <input type="color" id="cfg-cor-tend" aria-label="Cor do texto final">
             </div>
           </div>
         </div>
@@ -4534,7 +4534,7 @@
           <div class="sb-info">
             <div class="sb-row-title">Texto do rodapé</div>
             <div class="sb-row-desc">Créditos exibidos no fundo da página</div>
-          </div><input type="text" id="cfg-footer-text" class="text-input-sm" style="max-width:200px">
+          </div><input type="text" id="cfg-footer-text" aria-label="Texto do rodapé" class="text-input-sm" style="max-width:200px">
         </div>
       </div>
 
@@ -4579,7 +4579,7 @@
             <div class="sb-row-title">Qualidade do PDF</div>
             <div class="sb-row-desc">As imagens são convertidas para JPEG ao gerar o PDF (92 % recomendado)</div>
           </div>
-          <div style="display:flex;align-items:center;gap:calc(var(--spacing) * 2)"><input type="range" id="cfg-jpeg-quality" min="70"
+          <div style="display:flex;align-items:center;gap:calc(var(--spacing) * 2)"><input type="range" id="cfg-jpeg-quality" aria-label="Qualidade do PDF" min="70"
               max="95" value="92" style="width:100px"><span id="cfg-jpeg-label"
               style="font-size:var(--text-control);font-weight:var(--font-weight-semibold);color:var(--color-foreground);min-width:32px">92%</span></div>
         </div>
