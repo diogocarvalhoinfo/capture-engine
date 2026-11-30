@@ -4,7 +4,15 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
-## [Unreleased]
+## [29.14.2] - 2026-11-30
+
+O painel do Visual Builder fica parado ao trocar de aba, diz qual aba está aberta e dá nome a cada campo para o leitor de tela. A tipografia passa aos tokens, e o código tem uma instrução por linha.
+
+Auditoria de 30 de novembro de 2026, com os achados F-0262 a F-0269. A auditoria executou o `validate.sh` e mediu as telas em 4 navegadores, 4 tamanhos e 2 temas. Testou também o HTML de fora no visualizador e o teclado. O F-0264 e o F-0265 ficaram em "Pendentes".
+
+Teste do Export User (`AGENTS.md`, seção 5): o `exportuser.py` da referência exportou as cópias Admin e User no Edge 158 e as abriu por `file://`: 12 PASS e 0 FAIL. A User abriu sem erro no console e sem o painel de administração.
+
+Teste no navegador (`AGENTS.md`, seção 5): os itens de arrasto, zoom, telas estreitas e downloads passaram no Edge 158 do Playwright, com o `secao5.py` da referência (28 PASS). O `validate.sh` completo deu 35 PASS e 0 FAIL, com 44 testes de fluxo nos 4 navegadores.
 
 ### Modificado
 
