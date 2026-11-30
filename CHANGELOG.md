@@ -11,6 +11,8 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 - **O código tem uma instrução por linha em todo o script (F-0267, D-0236).** A D-0203 tinha separado só as 24 funções mais longas, e 707 blocos continuavam em uma linha. Agora cada instrução tem a sua linha, também dentro de um `if` e de uma função de seta, e um erro no console aponta a instrução certa. O arquivo passa de 578 743 para 610 065 bytes, e o teto do `validate.sh` sobe de 600 000 para 650 000. Para quem usa, nada muda.
   - Os tokens do JavaScript ficaram iguais, conferidos com o acorn em todos os scripts do arquivo, e o resto do HTML ficou igual, byte a byte.
 - **O texto do `design-tokens.md` e do `AGENTS.md` sai sem travessão (referência D-0073).** Os 18 travessões do texto corrido viram dois-pontos, vírgula ou parênteses, e a nota "não é um título, é um nome de arquivo" diz só o que o campo mostra. As duas decisões antigas com travessão (D4 e D7) ficam como estão, e as tabelas mantêm o travessão como célula vazia.
+- **Os pesos de letra, as entrelinhas e o espaçamento entre letras usam tokens.** Eram 39 pesos, 13 entrelinhas e 8 espaçamentos escritos com número, também nos atributos `style` e no atalho `font`. Os pesos usam os nomes do Tailwind, e os outros valores, um nome de papel. A fonte genérica do texto da anotação (D-0159) virou o token `--font-annotation`. Nenhum valor mudou. (F-0263)
+  - Prova de zero pixels: 112 capturas (Edge, Firefox e WebKit; 1536 × 777 e 390 × 844; claro e escuro), comparadas em RGB, sem nenhum pixel diferente.
 
 ### Corrigido
 

@@ -144,6 +144,7 @@ Tamanhos e espaços em `rem` (D-0082): com a letra padrão do navegador (16 px),
 |---|---|---|
 | `--font-sans` | `-apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji'` | Fonte de toda a interface: a pilha de fontes do sistema, a mesma do GitHub, sem fontes externas |
 | `--font-mono` | `consolas, monaco, 'Courier New', monospace` | Texto dos documentos no modal de texto |
+| `--font-annotation` | `sans-serif` | O texto da anotação e as letras da bandeja do Texto, com a fonte genérica (D-0159) |
 | `--text-micro` | `0.625rem` | Rodapé e botão de remover da miniatura (10px) |
 | `--text-caption` | `0.6875rem` | Contadores, datas, legendas e o título da barra "Removidos" (11px) |
 | `--text-xs` | `0.75rem` | Títulos das seções e dos blocos, chips, botões "Adicionar", nomes no histórico e tooltip (12px) |
@@ -154,6 +155,20 @@ Tamanhos e espaços em `rem` (D-0082): com a letra padrão do navegador (16 px),
 | `--text-base` | `1rem` | Títulos de modal e campos no telefone (16px) |
 | `--text-lg` | `1.125rem` | Nome da ferramenta em telas baixas (18px) |
 | `--text-xl` | `1.25rem` | Nome da ferramenta e títulos do Visual Builder (20px) |
+| `--font-weight-normal` | `400` | O peso normal, quando uma regra o volta ao padrão |
+| `--font-weight-medium` | `500` | Os chips e os botões "Adicionar" |
+| `--font-weight-semibold` | `600` | Os títulos, os botões principais e o chip escolhido |
+| `--font-weight-bold` | `700` | Os contadores e as letras da bandeja do Texto |
+| `--leading-none` | `1` | Os botões só com um sinal, como o ✕ |
+| `--leading-compact` | `1.2` | A segunda linha da barra de estado |
+| `--leading-label` | `1.3` | As dicas e os títulos do visualizador de texto |
+| `--leading-description` | `1.4` | Os avisos, as descrições do Visual Builder e da exportação |
+| `--leading-normal` | `1.5` | A dica do documento binário |
+| `--leading-reading` | `1.6` | O texto do visualizador e do editor de documentos |
+| `--tracking-title` | `-0.2px` | O nome da ferramenta e o título do Visual Builder |
+| `--tracking-section` | `0.6px` | Os títulos em maiúsculas das seções e dos blocos |
+| `--tracking-footer` | `0.8px` | O rodapé |
+| `--tracking-extension` | `1px` | A extensão no aviso do documento binário |
 
 ### Espaçamento
 
@@ -301,7 +316,7 @@ Estes tokens estão declarados como `const` no topo do IIFE do JavaScript. São 
 ### Notas sobre tokens específicos
 
 **`TOKEN_TITLE_END` (adicionado na V23):**
-Terceira parte do título da aplicação. Renderizado como `<span id="ui-title-end">` com `font-weight: 600`. A cor é controlada por `TOKEN_TITLE_END_COLOR` (vazio = herda cor do texto). Espaços entre partes do título são manuais: ficam no valor do token.
+Terceira parte do título da aplicação. Renderizado como `<span id="ui-title-end">` com o peso `--font-weight-semibold`. A cor é controlada por `TOKEN_TITLE_END_COLOR` (vazio = herda cor do texto). Espaços entre partes do título são manuais: ficam no valor do token.
 
 **`TOKEN_ACCENT_FG_OVERRIDE` (vazio = automático):**
 Quando vazio (`''`), o motor calcula automaticamente se o texto sobre a cor principal deve ser branco ou preto. O algoritmo usado é o **YIQ**, uma ponderação perceptual dos canais RGB calibrada para a sensibilidade do olho humano:
@@ -452,20 +467,20 @@ O padrão do valor precisa aceitar escapes. Um padrão que para no primeiro apó
 
 | Elemento | Tamanho | Peso | Notas |
 |---|---|---|---|
-| Nome da marca (topo) | `var(--text-xl)` (20px) | `600` | Logo principal |
-| Títulos das seções `.sb-section-title` | `var(--text-xs)` (12px) | `600` | Maiúsculas, `letter-spacing: 0.6px`, ícone de 14px |
-| Texto geral | `var(--text-sm)` (14px) | `400` | Body text |
-| Botões `.btn-send` | `var(--text-control)` (13px) | `600` | Altura `36px` |
+| Nome da marca (topo) | `var(--text-xl)` (20px) | `--font-weight-semibold` | Logo principal |
+| Títulos das seções `.sb-section-title` | `var(--text-xs)` (12px) | `--font-weight-semibold` | Maiúsculas, `--tracking-section`, ícone de 14px |
+| Texto geral | `var(--text-sm)` (14px) | `--font-weight-normal` | Body text |
+| Botões `.btn-send` | `var(--text-control)` (13px) | `--font-weight-semibold` | Altura `36px` |
 | Ícones em botões | `14px` | — | `stroke-width: 2` |
 | Ícones de cabeçalho `.blk-hdr svg` | `16px` | — | |
-| Títulos de bloco `.blk-hdr-title` | `var(--text-xs)` (12px) | `600` | Maiúsculas |
-| Chips `.chip-label` | `var(--text-xs)` (12px) | `500`; `600` no escolhido | O escolhido tem fundo `--color-primary` |
-| Badges `.count-badge`, `#trash-badge` | `var(--text-caption)` (11px) | `700` | |
-| Item de histórico — nome | `var(--text-xs)` (12px) | `400` | |
-| Item de histórico — data | `var(--text-caption)` (11px) | `400` | `--color-muted-foreground` |
-| Título de modal `.modal-title` | `var(--text-base)` (16px) | `600` | Centrado horizontalmente |
-| Campo de documento `.d-input` | `var(--text-control)` (13px) | `400` | **Sem negrito**: o campo mostra um nome de arquivo |
-| Legenda de imagem `.t-label` | `var(--text-caption)` (11px) | `400` | **Sem negrito** — discreta, não distrai da imagem |
+| Títulos de bloco `.blk-hdr-title` | `var(--text-xs)` (12px) | `--font-weight-semibold` | Maiúsculas |
+| Chips `.chip-label` | `var(--text-xs)` (12px) | `--font-weight-medium`; `--font-weight-semibold` no escolhido | O escolhido tem fundo `--color-primary` |
+| Badges `.count-badge`, `#trash-badge` | `var(--text-caption)` (11px) | `--font-weight-bold` | |
+| Item de histórico — nome | `var(--text-xs)` (12px) | `--font-weight-normal` | |
+| Item de histórico — data | `var(--text-caption)` (11px) | `--font-weight-normal` | `--color-muted-foreground` |
+| Título de modal `.modal-title` | `var(--text-base)` (16px) | `--font-weight-semibold` | Centrado horizontalmente |
+| Campo de documento `.d-input` | `var(--text-control)` (13px) | `--font-weight-normal` | **Sem negrito**: o campo mostra um nome de arquivo |
+| Legenda de imagem `.t-label` | `var(--text-caption)` (11px) | `--font-weight-normal` | **Sem negrito** — discreta, não distrai da imagem |
 
 ---
 
@@ -531,7 +546,7 @@ A sombra e o contorno não ocupam espaço, por isso o botão não muda de tamanh
 
 | Estado | Visual |
 |---|---|
-| **Escolhido** | Fundo `--color-primary`, texto `--color-primary-foreground`, peso 600 |
+| **Escolhido** | Fundo `--color-primary`, texto `--color-primary-foreground`, peso `--font-weight-semibold` |
 | **Não escolhido** | Sem borda nem fundo; texto `--color-muted-foreground`, e `--color-foreground` no hover |
 
 "Horizontal" e "Vertical" são ícones de página, com o nome no tooltip; "Auto" é escrito.

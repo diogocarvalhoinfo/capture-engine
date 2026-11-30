@@ -29,6 +29,21 @@
   <style>
     /* ═══ CSS VARIABLES — LIGHT MODE ═══ */
     :root {
+      /* Typography: the weights and the leading 1 and 1.5 use the Tailwind names; the other values get a role name */
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 600;
+      --font-weight-bold: 700;
+      --leading-none: 1;
+      --leading-compact: 1.2;
+      --leading-label: 1.3;
+      --leading-description: 1.4;
+      --leading-normal: 1.5;
+      --leading-reading: 1.6;
+      --tracking-title: -0.2px;
+      --tracking-section: 0.6px;
+      --tracking-footer: 0.8px;
+      --tracking-extension: 1px;
       --color-background: #f4f3f0;
       --color-card: #fff;
       --color-border: rgb(221 220 216 / 50.2%);
@@ -48,6 +63,7 @@
       --filter-dimmed: brightness(35%);
       --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
       --font-mono: consolas, monaco, 'Courier New', monospace;
+      --font-annotation: sans-serif;
       --radius-sm: 0.25rem;
       --radius-md: 0.375rem;
       --radius-lg: 0.5rem;
@@ -457,7 +473,7 @@
       border: none;
       border-radius: var(--radius-lg);
       font-size: var(--text-control);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -509,7 +525,7 @@
       background: var(--color-foreground);
       color: var(--color-background);
       font-size: var(--text-sm);
-      line-height: 1.4;
+      line-height: var(--leading-description);
       box-shadow: var(--shadow-modal);
       cursor: pointer;
       display: none
@@ -547,8 +563,8 @@
       text-align: center;
       padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
       font-size: var(--text-sm);
-      font-weight: 400;
-      line-height: 1.4
+      font-weight: var(--font-weight-normal);
+      line-height: var(--leading-description)
     }
 
     /* The icon of Aviso before the title, in the colour of the text (D-0219) */
@@ -583,7 +599,7 @@
       height: 24px;
       padding: 0;
       font-size: var(--text-control);
-      line-height: 1;
+      line-height: var(--leading-none);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -602,8 +618,8 @@
       color: var(--color-card);
       box-shadow: var(--shadow-control);
       font-size: var(--text-xs);
-      font-weight: 400;
-      line-height: 1.3;
+      font-weight: var(--font-weight-normal);
+      line-height: var(--leading-label);
       white-space: nowrap;
       pointer-events: none;
       display: none
@@ -732,8 +748,8 @@
 
     #tb-brand-name {
       font-size: var(--text-xl);
-      font-weight: 600;
-      letter-spacing: -0.2px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: var(--tracking-title);
       color: var(--color-foreground)
     }
 
@@ -748,7 +764,7 @@
     }
 
     #tb-brand-name #ui-title-end {
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       opacity: 1;
       color: var(--color-title-end, inherit)
     }
@@ -854,9 +870,9 @@
 
     .blk-hdr-title {
       font-size: var(--text-xs);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: var(--tracking-section);
       color: var(--color-muted-foreground)
     }
 
@@ -868,7 +884,7 @@
       color: var(--color-primary-foreground);
       border-radius: var(--radius-full);
       font-size: var(--text-caption);
-      font-weight: 700;
+      font-weight: var(--font-weight-bold);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -933,7 +949,7 @@
 
     .empty-st-title {
       font-size: var(--text-sm);
-      font-weight: 500;
+      font-weight: var(--font-weight-medium);
       color: var(--color-muted-foreground)
     }
 
@@ -1056,12 +1072,12 @@
       fill: var(--color-file-pdf);
       stroke: none;
       font-family: var(--font-sans);
-      font-weight: 700
+      font-weight: var(--font-weight-bold)
     }
 
     .t-pdf-info {
       font-size: var(--text-xs);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       color: var(--color-muted-foreground)
     }
 
@@ -1124,16 +1140,16 @@
 
     #text-modal-binary-msg .bin-ext {
       font-size: var(--text-subtitle);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
       color: var(--color-foreground);
-      letter-spacing: 1px
+      letter-spacing: var(--tracking-extension)
     }
 
     #text-modal-binary-msg .bin-hint {
       font-size: var(--text-sm);
       color: var(--color-muted-foreground);
-      line-height: 1.5
+      line-height: var(--leading-normal)
     }
 
     .t-del {
@@ -1169,8 +1185,8 @@
       border-radius: var(--radius-circle); /* round, as the turning handle above it (D-0228) */
       background: var(--color-red-500);
       font-size: var(--text-micro);
-      font-weight: bold;
-      line-height: 1
+      font-weight: var(--font-weight-bold);
+      line-height: var(--leading-none)
     }
 
     #ann-shape-del-btn::after {
@@ -1253,7 +1269,7 @@
       background: var(--color-card);
       color: var(--color-muted-foreground);
       font-size: var(--text-caption);
-      font-weight: normal;
+      font-weight: var(--font-weight-normal);
       padding: calc(var(--spacing) * 1) calc(var(--spacing) * 1.5);
       height: 24px;
       text-align: center;
@@ -1326,7 +1342,7 @@
       color: var(--color-foreground);
       font-size: var(--text-control);
       font-family: var(--font-sans);
-      font-weight: normal;
+      font-weight: var(--font-weight-normal);
       padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
       border-radius: var(--radius-sm);
       width: 100%;
@@ -1345,7 +1361,7 @@
       color: var(--color-muted-foreground);
       white-space: nowrap;
       flex-shrink: 0;
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       background: var(--color-background);
       padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1.5);
       border-radius: var(--radius-sm)
@@ -1501,9 +1517,9 @@
       gap: calc(var(--spacing) * 2);
       height: 28px;
       font-size: var(--text-xs);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: var(--tracking-section);
       color: var(--color-muted-foreground);
       padding: 0 calc(var(--spacing) * 2);
       margin: 0;
@@ -1552,7 +1568,7 @@
 
     .sb-sess-name {
       font-size: var(--text-xs);
-      font-weight: 500;
+      font-weight: var(--font-weight-medium);
       color: var(--color-foreground);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1619,9 +1635,9 @@
     #footer-credits {
       text-align: center;
       font-size: var(--text-micro);
-      font-weight: 500;
+      font-weight: var(--font-weight-medium);
       color: var(--color-muted-foreground);
-      letter-spacing: 0.8px;
+      letter-spacing: var(--tracking-footer);
       text-transform: uppercase;
       flex-shrink: 0;
       height: 58px;
@@ -1649,9 +1665,9 @@
 
     #trash-title {
       font-size: var(--text-caption);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: var(--tracking-section);
       color: var(--color-muted-foreground)
     }
 
@@ -1671,7 +1687,7 @@
       align-items: center;
       gap: calc(var(--spacing) * 1.5);
       font-size: var(--text-control);
-      font-weight: 400;
+      font-weight: var(--font-weight-normal);
       color: var(--color-muted-foreground)
     }
 
@@ -1688,7 +1704,7 @@
       font-size: var(--text-xs);
       color: var(--color-muted-foreground);
       display: none;
-      line-height: 1.2
+      line-height: var(--leading-compact)
     }
 
     .st-row2.vis {
@@ -1696,7 +1712,7 @@
     }
 
     .st-row2 span {
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       color: var(--color-foreground)
     }
 
@@ -1719,7 +1735,7 @@
       color: var(--color-white);
       border-radius: var(--radius-full);
       font-size: var(--text-caption);
-      font-weight: 700;
+      font-weight: var(--font-weight-bold);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1812,7 +1828,7 @@
 
     .modal-title {
       font-size: var(--text-base);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       color: var(--color-foreground);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1971,13 +1987,13 @@
 
     .sb-title {
       font-size: var(--text-xl);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       color: var(--color-foreground);
       display: flex;
       align-items: center;
       gap: calc(var(--spacing) * 2.5);
       margin: 0;
-      letter-spacing: -0.2px
+      letter-spacing: var(--tracking-title)
     }
 
     .sb-subtitle {
@@ -1997,7 +2013,7 @@
       padding: calc(var(--spacing) * 2) 0;
       text-align: center;
       font-size: var(--text-xs);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
       color: var(--color-muted-foreground);
       background: var(--color-background);
@@ -2058,14 +2074,14 @@
 
     .sb-row-title {
       font-size: var(--text-sm);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       color: var(--color-foreground)
     }
 
     .sb-row-desc {
       font-size: var(--text-xs);
       color: var(--color-muted-foreground);
-      line-height: 1.4
+      line-height: var(--leading-description)
     }
 
     .toggle-switch {
@@ -2161,7 +2177,7 @@
 
     .export-title {
       font-size: var(--text-sm);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       color: var(--color-muted-foreground);
       transition: color var(--duration-moderate-01)
     }
@@ -2173,7 +2189,7 @@
     .export-desc {
       font-size: var(--text-xs);
       color: var(--color-muted-foreground);
-      line-height: 1.4
+      line-height: var(--leading-description)
     }
 
     /* ═══ CHIPS ═══ */
@@ -2200,7 +2216,7 @@
       background: transparent;
       color: var(--color-muted-foreground);
       font-size: var(--text-xs);
-      font-weight: 500;
+      font-weight: var(--font-weight-medium);
       cursor: pointer;
       transition: color var(--duration-moderate-01);
       white-space: nowrap;
@@ -2231,7 +2247,7 @@
     .chip-input:checked+.chip-label {
       background: var(--color-primary);
       color: var(--color-primary-foreground);
-      font-weight: 600
+      font-weight: var(--font-weight-semibold)
     }
 
     .chip-input:checked+.chip-label:hover {
@@ -2249,7 +2265,7 @@
       color: var(--color-muted-foreground);
       border: none;
       box-shadow: var(--shadow-capture);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       font-size: var(--text-xs);
       height: 32px;
       padding: 0 calc(var(--spacing) * 3);
@@ -2552,7 +2568,7 @@
       color: var(--color-viewer-control-foreground);
       font-family: var(--font-sans);
       font-size: var(--text-xs);
-      font-weight: 400;
+      font-weight: var(--font-weight-normal);
       font-variant-numeric: tabular-nums;
       text-transform: uppercase
     }
@@ -2605,7 +2621,7 @@
       background: var(--color-viewer-tray);
       color: var(--color-viewer-control-foreground);
       font-size: var(--text-micro);
-      font-weight: 600
+      font-weight: var(--font-weight-semibold)
     }
 
     #sb-mobile-close svg {
@@ -2681,7 +2697,7 @@
       border: 1px solid transparent;
       border-radius: var(--radius-sm);
       font-size: var(--text-micro);
-      font-weight: 700;
+      font-weight: var(--font-weight-bold);
       text-align: center;
       color: var(--color-white);
       flex-shrink: 0;
@@ -3057,7 +3073,7 @@
 
       #sidebar .sb-section-title {
         font-size: var(--text-sm);
-        font-weight: 600;
+        font-weight: var(--font-weight-semibold);
         color: var(--color-foreground);
         height: 44px;
         padding: 0 calc(var(--spacing) * 2) !important;
@@ -3357,7 +3373,7 @@
       min-height: 0;
       overflow: auto;
       font-size: var(--text-sm);
-      line-height: 1.6;
+      line-height: var(--leading-reading);
     }
 
     #text-modal-view[hidden] {
@@ -3366,7 +3382,7 @@
 
     #text-modal-view :is(h1, h2, h3, h4) {
       margin: calc(var(--spacing) * 4) 0 calc(var(--spacing) * 2);
-      line-height: 1.3;
+      line-height: var(--leading-label);
     }
 
     #text-modal-view h1 {
@@ -3437,9 +3453,9 @@
 
     #text-modal-view .arch-table th {
       font-size: var(--text-caption);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       text-transform: uppercase;
-      letter-spacing: 0.6px;
+      letter-spacing: var(--tracking-section);
       color: var(--color-muted-foreground);
     }
 
@@ -3467,7 +3483,7 @@
     }
 
     #text-modal-view .arch-dir td:first-child {
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
     }
 
     #text-modal-view .arch-dir .arch-icon {
@@ -3475,7 +3491,7 @@
     }
 
     #text-modal-view .arch-dir .num:last-child {
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
     }
 
     #text-modal-view.view-html,
@@ -3672,7 +3688,7 @@
     }
 
     .ann-opt-letter {
-      font: 700 var(--text-sm) / 1 sans-serif
+      font: var(--font-weight-bold) var(--text-sm) / var(--leading-none) var(--font-annotation)
     }
 
     /* The size in the tray: − and + without the box, then the current size (D-0102) */
@@ -3694,7 +3710,7 @@
       align-items: center;
       justify-content: center;
       color: var(--color-viewer-control-foreground);
-      font: 600 var(--text-sm) / 1 sans-serif
+      font: var(--font-weight-semibold) var(--text-sm) / var(--leading-none) var(--font-annotation)
     }
 
     .ann-size-dot {
@@ -3761,7 +3777,7 @@
       border-radius: var(--radius-md);
       color: var(--color-white);
       font-size: var(--text-xs);
-      font-weight: 600;
+      font-weight: var(--font-weight-semibold);
       cursor: pointer;
       user-select: none;
       transition: background var(--duration-moderate-01)
@@ -4144,7 +4160,7 @@
         </div>
         <!-- ZOOM CONTROLS -->
         <div id="zoom-ui"
-          style="display:none;position:absolute;bottom:16px;background:var(--color-viewer-floating);border:1px solid var(--color-viewer-border);border-radius:var(--radius-lg);padding:calc(var(--spacing) * 1) calc(var(--spacing) * 2);gap:calc(var(--spacing) * 2);align-items:center;z-index:var(--z-viewer-controls);box-shadow:var(--shadow-viewer-zoom)">
+          style="display:none;position:absolute;bottom:calc(var(--spacing) * 4);background:var(--color-viewer-floating);border:1px solid var(--color-viewer-border);border-radius:var(--radius-lg);padding:calc(var(--spacing) * 1) calc(var(--spacing) * 2);gap:calc(var(--spacing) * 2);align-items:center;z-index:var(--z-viewer-controls);box-shadow:var(--shadow-viewer-zoom)">
           <button class="action-btn" id="zoom-out" title="Reduzir zoom" style="width:28px;height:28px;color:var(--color-white)"><svg
               viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
               stroke-linejoin="round" style="width:16px;height:16px">
@@ -4165,11 +4181,11 @@
         <!-- INLINE TEXT OVERLAY FOR ANNOTATION -->
         <div id="ann-text-overlay" style="display:none;position:absolute;inset:0;z-index:var(--z-viewer-text);pointer-events:none">
           <textarea id="ann-text-input" wrap="off" rows="1" autocomplete="off" spellcheck="false"
-            style="position:absolute;background:transparent;color:var(--color-white);border:0;padding:0;margin:0;resize:none;overflow:hidden;white-space:pre;box-sizing:content-box;font-family:sans-serif;pointer-events:auto;"></textarea>
+            style="position:absolute;background:transparent;color:var(--color-white);border:0;padding:0;margin:0;resize:none;overflow:hidden;white-space:pre;box-sizing:content-box;font-family:var(--font-annotation);pointer-events:auto;"></textarea>
         </div>
         <!-- IMAGE NAVIGATION ARROWS -->
-        <button id="img-nav-prev" onclick="window.imgModalNav(-1)" title="Imagem anterior" style="display:none;position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:var(--z-viewer-controls);width:36px;height:36px;border-radius:var(--radius-circle);background:var(--color-viewer-floating);border:1px solid var(--color-viewer-line);color:var(--color-white);align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background var(--duration-moderate-01)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;pointer-events:none"><polyline points="15 18 9 12 15 6"/></svg></button>
-        <button id="img-nav-next" onclick="window.imgModalNav(1)" title="Próxima imagem" style="display:none;position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:var(--z-viewer-controls);width:36px;height:36px;border-radius:var(--radius-circle);background:var(--color-viewer-floating);border:1px solid var(--color-viewer-line);color:var(--color-white);align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background var(--duration-moderate-01)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;pointer-events:none"><polyline points="9 18 15 12 9 6"/></svg></button>
+        <button id="img-nav-prev" onclick="window.imgModalNav(-1)" title="Imagem anterior" style="display:none;position:absolute;left:calc(var(--spacing) * 2.5);top:50%;transform:translateY(-50%);z-index:var(--z-viewer-controls);width:36px;height:36px;border-radius:var(--radius-circle);background:var(--color-viewer-floating);border:1px solid var(--color-viewer-line);color:var(--color-white);align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background var(--duration-moderate-01)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;pointer-events:none"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button id="img-nav-next" onclick="window.imgModalNav(1)" title="Próxima imagem" style="display:none;position:absolute;right:calc(var(--spacing) * 2.5);top:50%;transform:translateY(-50%);z-index:var(--z-viewer-controls);width:36px;height:36px;border-radius:var(--radius-circle);background:var(--color-viewer-floating);border:1px solid var(--color-viewer-line);color:var(--color-white);align-items:center;justify-content:center;cursor:pointer;padding:0;flex-shrink:0;transition:background var(--duration-moderate-01)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;flex-shrink:0;pointer-events:none"><polyline points="9 18 15 12 9 6"/></svg></button>
       </div>
       <!-- FOOTER ACTIONS -->
       <div id="img-modal-footer"
@@ -4365,10 +4381,10 @@
       </div>
       <div class="doc-page">
         <textarea id="text-modal-content" readonly
-          style="width:100%; flex:1; resize:none; border:none; background:transparent; color:var(--color-foreground); font-family:var(--font-mono); font-size:var(--text-code); line-height:1.6; white-space:pre-wrap; padding:calc(var(--spacing) * 2); border-radius:var(--radius-md)"></textarea>
+          style="width:100%; flex:1; resize:none; border:none; background:transparent; color:var(--color-foreground); font-family:var(--font-mono); font-size:var(--text-code); line-height:var(--leading-reading); white-space:pre-wrap; padding:calc(var(--spacing) * 2); border-radius:var(--radius-md)"></textarea>
         <div id="text-modal-view" hidden></div>
         <div id="text-modal-binary-msg"
-          style="display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--color-muted-foreground); font-size:var(--text-control); padding:calc(var(--spacing) * 6); line-height:1.6; gap:calc(var(--spacing) * 3)">
+          style="display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:var(--color-muted-foreground); font-size:var(--text-control); padding:calc(var(--spacing) * 6); line-height:var(--leading-reading); gap:calc(var(--spacing) * 3)">
         </div>
       </div>
       <!-- FOOTER -->
@@ -4565,7 +4581,7 @@
           </div>
           <div style="display:flex;align-items:center;gap:calc(var(--spacing) * 2)"><input type="range" id="cfg-jpeg-quality" min="70"
               max="95" value="92" style="width:100px"><span id="cfg-jpeg-label"
-              style="font-size:var(--text-control);font-weight:600;color:var(--color-foreground);min-width:32px">92%</span></div>
+              style="font-size:var(--text-control);font-weight:var(--font-weight-semibold);color:var(--color-foreground);min-width:32px">92%</span></div>
         </div>
         <div class="sb-row">
           <div class="sb-info">
