@@ -11,6 +11,7 @@
   :root {
     --color-background: #fdfdfc;
     --color-foreground: #1a1917;
+    --font-sans: -apple-system, blinkmacsystemfont, 'Segoe UI', 'Noto Sans', helvetica, arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
     --delay-fallback-link: 5s;
   }
 
@@ -29,7 +30,7 @@
   body {
     display: grid;
     place-items: center;
-    font-family: system-ui, sans-serif;
+    font-family: var(--font-sans);
   }
 
   /* The link shows only if the redirect did not happen: hidden for 5 s, then it appears at once, without motion */
