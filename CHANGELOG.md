@@ -13,6 +13,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 - **O texto do `design-tokens.md` e do `AGENTS.md` sai sem travessão (referência D-0073).** Os 18 travessões do texto corrido viram dois-pontos, vírgula ou parênteses, e a nota "não é um título, é um nome de arquivo" diz só o que o campo mostra. As duas decisões antigas com travessão (D4 e D7) ficam como estão, e as tabelas mantêm o travessão como célula vazia.
 - **Os pesos de letra, as entrelinhas e o espaçamento entre letras usam tokens.** Eram 39 pesos, 13 entrelinhas e 8 espaçamentos escritos com número, também nos atributos `style` e no atalho `font`. Os pesos usam os nomes do Tailwind, e os outros valores, um nome de papel. A fonte genérica do texto da anotação (D-0159) virou o token `--font-annotation`. Nenhum valor mudou. (F-0263)
   - Prova de zero pixels: 112 capturas (Edge, Firefox e WebKit; 1536 × 777 e 390 × 844; claro e escuro), comparadas em RGB, sem nenhum pixel diferente.
+- **O código HEX das cores usa a fonte monoespaçada do token `--font-mono`**, a mesma do visualizador de texto. Os dois campos escreviam `monospace`. No Edge, no Chrome e no Firefox nada muda; no WebKit, o campo HEX do Visual Builder passa à Consolas, como nos outros. (F-0263)
 
 ### Corrigido
 
