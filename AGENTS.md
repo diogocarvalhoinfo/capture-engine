@@ -745,6 +745,8 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 
 - **F-0230:** o script mostra e esconde de três jeitos: 65 vezes pelo `style.display`, 7 pelo `hidden` e o resto por classes. Os estilos escritos dentro das strings já passaram para o CSS. Origem: a auditoria de 20 de novembro de 2026.
 - **P-0008:** no telefone, o nome "Manutenção" encosta na borda da aba do Visual Builder (folga de 0 px em 390 × 844 e em 360 × 800). As abas têm `padding` lateral 0 e larguras iguais. Com 4 px de folga, a barra das abas rola para o lado em 360 × 800, nas larguras iguais ou pela largura do nome. Medido no Edge e no WebKit. A correção pede outro protótipo. Origem: a análise do painel de 29 de novembro de 2026; o dono manteve as 4 abas.
+- **F-0264:** no modo admin, em 360 × 800, o botão do tema sai 11 px da tela (vai até 371 px). Os 5 botões da barra do topo têm 40 px e 6 px de espaço. Ele ainda responde, porque o centro fica na tela; em 390 × 844, cabe. A correção pede um protótipo: botões de 36 px no telefone, ou o nome escondido no modo admin. Origem: a auditoria de 30 de novembro de 2026.
+- **F-0265:** no Visual Builder, em 360 × 800, o chip escolhido "Original" (Dimensão máxima) fica cortado: o texto tem 59 px em um chip de 43 px no Edge. O `.chip-label` tem `flex: 1 1 0`, `min-width: 0` e `overflow: hidden`, e o "Nunca" escolhido corta do mesmo jeito. A correção pede um protótipo, junto com a P-0008. Origem: a auditoria de 30 de novembro de 2026.
 
 ## 8. IDs
 
