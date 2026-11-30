@@ -27,6 +27,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 - **A página de entrada do site usa a pilha de fontes do app**, a do GitHub, e não `system-ui`. Ela só aparece quando o redirecionamento para o `capture-engine.html` falha. (F-0269)
 - **Os campos e as cores do Visual Builder têm nome para o leitor de tela.** O "Texto final" era anunciado só como "campo de texto", e três campos diziam só o conteúdo, como "Engine". Agora 7 campos e 5 seletores de cor dizem o título da linha (WCAG 2.2, critérios 1.3.1 e 4.1.2). Os campos são as duas cores em HEX, as três partes do nome, o rodapé e a qualidade do PDF. Nada muda na tela. (F-0262)
   - Teste do `fluxos.py` nos 4 navegadores: nenhum campo do Visual Builder sem nome, nas 4 abas. Não foi testado com um leitor de tela.
+- **A descrição da "Qualidade do PDF" escreve a percentagem como o valor ao lado**: "(92% recomendado)", sem o espaço antes do sinal. (F-0266)
 
 ## [29.14.1] - 2026-11-29
 
