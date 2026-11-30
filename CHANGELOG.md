@@ -4,6 +4,13 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Corrigido
+
+- **Os círculos de cor do Visual Builder mostram o foco do teclado.** O seletor de cor fica invisível dentro do círculo, e o Tab chegava a ele sem nada à vista (WCAG 2.2, critério 2.4.7). Agora o círculo ganha o contorno de foco dos outros controles. (F-0270)
+  - Teste do `fluxos.py` nos 4 navegadores.
+
 ## [29.14.2] - 2026-11-30
 
 O painel do Visual Builder fica parado ao trocar de aba, diz qual aba está aberta e dá nome a cada campo para o leitor de tela. A tipografia passa aos tokens, e o código tem uma instrução por linha.

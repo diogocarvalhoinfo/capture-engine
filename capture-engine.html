@@ -2332,6 +2332,12 @@
       display: block
     }
 
+    /* The colour input is invisible: the circle shows the focus of the keyboard (F-0270) */
+    .swatch-wrap:has(input:focus-visible) {
+      outline: var(--focus-width) solid var(--color-ring);
+      outline-offset: var(--focus-offset)
+    }
+
     .hex-input {
       width: 90px;
       height: 36px;
