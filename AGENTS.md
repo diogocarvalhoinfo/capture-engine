@@ -741,6 +741,7 @@ Estas decisões foram confirmadas pelo dono do projeto e não se revertem sem a 
 ## 7. Pendentes
 
 - **F-0230:** o script mostra e esconde de três jeitos: 65 vezes pelo `style.display`, 7 pelo `hidden` e o resto por classes. Os estilos escritos dentro das strings já passaram para o CSS. Origem: a auditoria de 20 de novembro de 2026.
+- **P-0008:** no telefone, o nome "Manutenção" encosta na borda da aba do Visual Builder (folga de 0 px em 390 × 844 e em 360 × 800). As abas têm `padding` lateral 0 e larguras iguais. Com 4 px de folga, a barra das abas rola para o lado em 360 × 800, nas larguras iguais ou pela largura do nome. Medido no Edge e no WebKit. A correção pede outro protótipo. Origem: a análise do painel de 29 de novembro de 2026; o dono manteve as 4 abas.
 
 ## 8. IDs
 
