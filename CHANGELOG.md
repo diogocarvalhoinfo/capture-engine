@@ -20,6 +20,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
   - Teste do `fluxos.py` nos 4 navegadores. Não foi testado com um leitor de tela.
 - **O campo "Texto final" do Visual Builder não fica estreito no telefone.** Com a descrição ao lado, ele ficava com 76 px em 390 × 844 e 64 px em 360 × 800. Agora cada campo de texto do painel tem pelo menos 96 px. (F-0261)
   - Teste do `fluxos.py` nos 4 navegadores, em 4 tamanhos: a largura dos campos, o rótulo coberto e a rolagem para o lado.
+- **O passo da tag em "Fechar uma versão" pede CONFIRMO**, como o modelo da referência. (F-0268)
 
 ## [29.14.1] - 2026-11-29
 

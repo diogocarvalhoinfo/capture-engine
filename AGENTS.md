@@ -462,7 +462,7 @@ A única proteção é exportar em PDF ou ZIP o que importa: não há cópia de 
 3. Execute o `bash ../referencia/projetos/capture-engine/validate.sh .`, que deve dar 0 FAIL.
 4. Faça o teste no navegador da lista abaixo, com o "Teste do Export User", e escreva o resultado na entrada do changelog.
 5. Faça o commit `docs(changelog): versão X.Y.Z`.
-6. Crie a tag leve `vX.Y.Z` nesse commit.
+6. Crie a tag leve `vX.Y.Z` nesse commit, com CONFIRMO.
 7. Faça o push e publique a release, os dois com CONFIRMO: `gh release create vX.Y.Z capture-engine.html --title "X.Y.Z" --notes-file <resumo da entrada>`. As notas são o parágrafo de resumo da entrada e um link para ela. Depois, faça o download de `releases/latest/download/capture-engine.html` e confira com `cmp` que é igual ao do commit da tag.
 
 > [!CAUTION]
