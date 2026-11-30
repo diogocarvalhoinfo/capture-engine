@@ -2037,6 +2037,11 @@
       margin-bottom: 0
     }
 
+    /* A long description beside a text field does not squeeze it on a phone (F-0261) */
+    .sb-row input[type="text"] {
+      min-width: calc(var(--spacing) * 24)
+    }
+
     .sb-info {
       display: flex;
       flex-direction: column;
