@@ -6,6 +6,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Removido
+
+- **O nome de outro projeto do autor sai do changelog e de todo o histórico (D-0237).** Sete linhas do changelog e frases de versões antigas do README, do `AGENTS.md` e de comentários do HTML citavam um projeto irmão. O histórico foi reescrito com as datas de antes, e todos os commits e tags mudaram de código. Para quem usa, nada muda: o arquivo de cada release é o mesmo.
+
 ### Corrigido
 
 - **Os círculos de cor do Visual Builder mostram o foco do teclado.** O seletor de cor fica invisível dentro do círculo, e o Tab chegava a ele sem nada à vista (WCAG 2.2, critério 2.4.7). Agora o círculo ganha o contorno de foco dos outros controles. (F-0270)
