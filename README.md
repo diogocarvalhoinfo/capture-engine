@@ -275,9 +275,9 @@ Quem administra muda o nome, as cores, os campos e o rodapé, e exporta uma cóp
 Para sair do modo administrador, clique 3 vezes no logotipo em menos de 1 segundo, ou feche o Visual Builder pelo ✕. O modo não continua ativo depois de fechar a ferramenta.
 
 <!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/admin-mode.svg; preparo=capture-engine-admin-mode; recorte=#vb-overlay .sb-modal -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-mode-dark.svg"><img src="docs/images/admin-mode.svg" alt="Visual Builder aberto na aba Histórico, com as abas, o interruptor e o rótulo do segundo campo anotados"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/admin-mode-dark.svg"><img src="docs/images/admin-mode.svg" alt="Visual Builder aberto na aba Identificação, com as abas, o interruptor e o rótulo do segundo campo anotados"></picture>
 
-1. **Abas**: Interface, Histórico, Captura e Manutenção. <!-- anotação: alvo=.sb-tabs; lado=direita; ponto=1,0.5 -->
+1. **Abas**: Interface, Identificação, Exportação e Histórico. <!-- anotação: alvo=.sb-tabs; lado=direita; ponto=1,0.5 -->
 2. **Interruptor**: o de cada campo o mostra ou esconde na barra lateral. <!-- anotação: alvo=label:has(#cfg-show-pc); lado=direita; ponto=1,0.5 -->
 3. **Rótulo**: o nome do campo na barra lateral, como "Caso" ou "Processo". <!-- anotação: alvo=#cfg-equip-label; lado=baixo; ponto=0.5,1 -->
 
@@ -289,9 +289,9 @@ Para sair do modo administrador, clique 3 vezes no logotipo em menos de 1 segund
 <summary>As abas do Visual Builder</summary>
 
 - **Interface:** "Cor principal"; "Cor do texto sobre destaque", automática ou escolhida; "Texto inicial", "Texto em destaque" e "Texto final", as três partes do nome no topo, cada uma com a sua cor; "Texto do rodapé", onde `{YEAR}` vira o ano atual.
-- **Histórico:** o rótulo e o interruptor do "Primeiro campo" e do "Segundo campo"; "Maiúsculas", que converte o que se digita nos dois campos.
-- **Captura:** "Qualidade do PDF", de 70% a 95%; "Dimensão máxima", que reduz as imagens do PDF a 1920, 2560 ou 3840 px, ou "Original".
-- **Manutenção:** "Limpeza automática", que apaga as sessões sem uso há mais de 8, 24 ou 48 horas, ou "Nunca".
+- **Identificação:** o rótulo e o interruptor do "Primeiro campo" e do "Segundo campo"; "Maiúsculas", que converte o que se digita nos dois campos.
+- **Exportação:** "Qualidade do PDF", de 70% a 95%; "Dimensão máxima", que reduz as imagens do PDF a 1920, 2560 ou 3840 px, ou "Original".
+- **Histórico:** "Limpeza automática", que apaga as sessões sem uso há mais de 8, 24 ou 48 horas, ou "Nunca".
 
 Os valores padrão de cada configuração estão no [`design-tokens.md`](design-tokens.md), seção 6.
 

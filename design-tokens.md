@@ -303,14 +303,14 @@ Estes tokens estão declarados como `const` no topo do IIFE do JavaScript. São 
 | `TOKEN_MAIN_COLOR` | `string` | `'#e86b2e'` | sim | Interface → seletor da "Cor principal" |
 | `TOKEN_ACCENT_FG_OVERRIDE` | `string` | `''` | sim | Interface → seletor da "Cor do texto sobre destaque" |
 | `TOKEN_FOOTER_TEXT` | `string` | `'© {YEAR} CAPTURE ENGINE · DIOGO CARVALHO'` | sim | Interface → "Texto do rodapé" |
-| `TOKEN_SHOW_SESSION_USER` | `bool` | `true` | sim | Histórico → "Primeiro campo", interruptor |
-| `TOKEN_SHOW_SESSION_PC` | `bool` | `true` | sim | Histórico → "Segundo campo", interruptor |
-| `TOKEN_USER_LABEL` | `string` | `''` | sim | Histórico → "Primeiro campo", rótulo |
-| `TOKEN_EQUIP_LABEL` | `string` | `''` | sim | Histórico → "Segundo campo", rótulo |
-| `TOKEN_ID_UPPERCASE` | `bool` | `true` | sim | Histórico → "Maiúsculas", interruptor |
-| `TOKEN_JPEG_QUALITY` | `float` | `0.92` | sim | Captura → "Qualidade do PDF" |
-| `TOKEN_MAX_IMG_DIMENSION` | `int` | `0` | sim | Captura → dimensão máxima |
-| `TOKEN_AUTO_PURGE_HOURS` | `int` | `48` | sim | Manutenção → "Limpeza automática" (8h, 24h, 48h, Nunca). O valor 0 desliga a limpeza; ver "Distribuir uma versão nova", na seção 9 do README |
+| `TOKEN_SHOW_SESSION_USER` | `bool` | `true` | sim | Identificação → "Primeiro campo", interruptor |
+| `TOKEN_SHOW_SESSION_PC` | `bool` | `true` | sim | Identificação → "Segundo campo", interruptor |
+| `TOKEN_USER_LABEL` | `string` | `''` | sim | Identificação → "Primeiro campo", rótulo |
+| `TOKEN_EQUIP_LABEL` | `string` | `''` | sim | Identificação → "Segundo campo", rótulo |
+| `TOKEN_ID_UPPERCASE` | `bool` | `true` | sim | Identificação → "Maiúsculas", interruptor |
+| `TOKEN_JPEG_QUALITY` | `float` | `0.92` | sim | Exportação → "Qualidade do PDF" |
+| `TOKEN_MAX_IMG_DIMENSION` | `int` | `0` | sim | Exportação → dimensão máxima |
+| `TOKEN_AUTO_PURGE_HOURS` | `int` | `48` | sim | Histórico → "Limpeza automática" (8h, 24h, 48h, Nunca). O valor 0 desliga a limpeza; ver "Distribuir uma versão nova", na seção 9 do README |
 | `TOKEN_DEBUG_MODE` | `bool` | `true` | não | Sem UI — desativado automaticamente em Export User |
 
 ### Notas sobre tokens específicos
