@@ -179,11 +179,11 @@ Um clique em uma imagem abre o visualizador. O título é o nome com a extensão
 - "Aplicar alterações" grava as anotações na imagem. O original continua guardado, e o "Desfazer" volta a ele ao reabrir a imagem.
 
 <!-- imagem-anotada: url=http://127.0.0.1:8765/capture-engine.html; saida=docs/images/annotation-editor.svg; preparo=capture-engine-editor; recorte=#img-modal-img, #img-modal-ann-actions -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/annotation-editor-dark.svg"><img src="docs/images/annotation-editor.svg" alt="Editor de anotação aberto em uma captura, com uma seta vermelha até o arquivo selecionado, a ferramenta Seta e o Descartar anotados"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/annotation-editor-dark.svg"><img src="docs/images/annotation-editor.svg" alt="Editor de anotação aberto em uma captura, com a ferramenta Seta, uma seta vermelha até o arquivo selecionado e o Aplicar alterações anotados"></picture>
 
-1. **A seta desenhada**: um arrasto sobre a imagem desenha a seta. <!-- anotação: alvo=#ann-canvas; lado=esquerda; ponto=0.245,0.515 -->
-2. **Seta**: a ferramenta, depois de "Editar" no visualizador. <!-- anotação: alvo=.ann-btn[data-tool=arrow]; lado=baixo; ponto=0.5,1 -->
-3. **Descartar alterações**: fecha o editor sem gravar as anotações. <!-- anotação: alvo=#ann-cancel; lado=baixo; ponto=0.5,1 -->
+1. **Seta**: a ferramenta, depois de "Editar" no visualizador. <!-- anotação: alvo=.ann-btn[data-tool=arrow]; lado=baixo; ponto=0.5,1 -->
+2. **A seta desenhada**: um arrasto sobre a imagem desenha a seta. <!-- anotação: alvo=#ann-canvas; lado=esquerda; ponto=0.265,0.44 -->
+3. **Aplicar alterações**: grava as anotações na imagem. <!-- anotação: alvo=#ann-save; lado=baixo; ponto=0.5,1 -->
 
 <details>
 <summary>Opções das ferramentas</summary>

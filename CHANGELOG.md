@@ -6,6 +6,10 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ## [Unreleased]
 
+### Modificado
+
+- **A imagem do editor no README segue a ordem do uso.** O 1 é a ferramenta Seta, o 2 é a seta desenhada, e o 3 passa do Descartar para o Aplicar alterações. A linha do 2 sai reta até a ponta da seta. A do 3 liga o título ao número, pela regra nova do gerador da referência (D-0075 de lá).
+
 ### Removido
 
 - **O nome de outro projeto do autor sai do changelog e de todo o histórico (D-0237).** Sete linhas do changelog e frases de versões antigas do README, do `AGENTS.md` e de comentários do HTML citavam um projeto irmão. O histórico foi reescrito com as datas de antes, e todos os commits e tags mudaram de código. Os 5 códigos de commit citados no changelog e no `AGENTS.md` passam aos novos. Para quem usa, nada muda: o arquivo de cada release é o mesmo.
