@@ -9,6 +9,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 ### Modificado
 
 - **As abas do Visual Builder têm os nomes da tela principal: Interface, Identificação, Exportação e Histórico (D-0238).** A aba dos campos "Quem" e "O que" chamava-se Histórico, a dos ajustes do PDF chamava-se Captura, e a limpeza das sessões ficava em Manutenção. Para quem administra, cada ajuste fica na aba com o nome da parte da tela que ele muda. A imagem do Visual Builder no README foi gerada de novo.
+- **O subtítulo e as descrições do Visual Builder dizem o que cada ajuste faz.** O subtítulo passa a "Preferências da ferramenta", porque o painel ajusta também o PDF e o histórico. O "Texto inicial" e o "Texto em destaque" dizem que são a primeira e a segunda parte do título, como o "Texto final" já dizia. A "Dimensão máxima" diz que o limite é em pixels.
 - **A imagem do editor no README segue a ordem do uso.** O 1 é a ferramenta Seta, o 2 é a seta desenhada, e o 3 passa do Descartar para o Aplicar alterações. A linha do 2 sai reta até a ponta da seta. A do 3 liga o título ao número, pela regra nova do gerador da referência (D-0075 de lá).
 
 ### Removido
