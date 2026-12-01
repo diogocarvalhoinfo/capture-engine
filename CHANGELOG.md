@@ -4,7 +4,13 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
-## [Unreleased]
+## [29.15.0] - 2026-12-01
+
+As abas do Visual Builder ganham os nomes da tela principal, e os textos dizem o que cada ajuste faz. O nome de outro projeto do autor sai do changelog e de todo o histórico.
+
+Teste do Export User (`AGENTS.md`, seção 5): o `exportuser.py` da referência exportou as cópias Admin e User no Edge 158 e as abriu por `file://`: 12 PASS e 0 FAIL. A User abriu sem erro no console e sem o painel de administração.
+
+Teste no navegador (`AGENTS.md`, seção 5): os itens de arrasto, zoom, telas estreitas e downloads passaram no Edge 158 do Playwright, com o `secao5.py` da referência (28 PASS). O Visual Builder foi conferido no Edge, no Chrome, no Firefox e no WebKit, em 4 tamanhos, sem nada que role ou corte. O `validate.sh` completo deu 35 PASS e 0 FAIL, com 48 testes de fluxo nos 4 navegadores.
 
 ### Modificado
 
