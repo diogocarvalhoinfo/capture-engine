@@ -8,7 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Removido
 
-- **O nome de outro projeto do autor sai do changelog e de todo o histórico (D-0237).** Sete linhas do changelog e frases de versões antigas do README, do `AGENTS.md` e de comentários do HTML citavam um projeto irmão. O histórico foi reescrito com as datas de antes, e todos os commits e tags mudaram de código. Para quem usa, nada muda: o arquivo de cada release é o mesmo.
+- **O nome de outro projeto do autor sai do changelog e de todo o histórico (D-0237).** Sete linhas do changelog e frases de versões antigas do README, do `AGENTS.md` e de comentários do HTML citavam um projeto irmão. O histórico foi reescrito com as datas de antes, e todos os commits e tags mudaram de código. Os 5 códigos de commit citados no changelog e no `AGENTS.md` passam aos novos. Para quem usa, nada muda: o arquivo de cada release é o mesmo.
 
 ### Corrigido
 
@@ -1025,7 +1025,7 @@ Teste do Export User (`AGENTS.md` §11, Parte B): feito por quem mantém o proje
 
 Minor: com anotações por salvar, o resto da barra do editor apaga por 5 s, e só o Cancelar e o Confirmar respondem.
 
-Teste do Export User (`AGENTS.md` §11, Parte B): feito por quem mantém o projeto, com o arquivo do commit `d99dc4b`. Este commit só troca o número da versão.
+Teste do Export User (`AGENTS.md` §11, Parte B): feito por quem mantém o projeto, com o arquivo do commit `a087b6b`. Este commit só troca o número da versão.
 
 ### Modificado
 
@@ -1178,7 +1178,7 @@ As duas declarações de estado foram medidas de novo antes de mudar a data. O R
 - **A versão sai dos títulos (F-0012).** O changelog é o dono da versão. O README ganha a linha «Versão» em «Requisitos», e o `validate.sh` compara-a com o changelog e com o HTML. Os títulos e os rodapés do README, do `AGENTS.md` e do `design-tokens.md` deixam de repetir a versão.
 - **Topo do changelog e critério de versão (F-0019, F-0003).** O changelog abre com as duas frases fixas e segue o Keep a Changelog. As versões passam a SemVer a partir de 28.0.0, com o critério no `AGENTS.md` §12 (D-0078). As entradas `[V7]` a `[V27]` ficam como estão.
 - **Topo do `AGENTS.md` e Seção 0 com título (F-0007, F-0019, F-0030).** O `AGENTS.md` abre com o título e a frase fixos. O índice apontava para uma «Seção 0» sem título; o texto dela ganha o título «0. Modelo mental». A contagem de linhas do HTML passa de «6000+» a «mais de 5000», o valor medido (5518).
-- **Decisões, pendentes e legenda dos IDs antigos (F-0001, F-0002).** A decisão do Desfazer e Refazer passa a D-0077: o ID D9 já era do commit `a5656f5`. Três decisões que só estavam neste changelog entram no `AGENTS.md` (D-0079 a D-0081), com as quatro desta auditoria (D-0082 a D-0085). O `AGENTS.md` §13 ganha «Pendentes» e a legenda dos formatos antigos. As duas citações «desde a D9» passam a nomear o commit.
+- **Decisões, pendentes e legenda dos IDs antigos (F-0001, F-0002).** A decisão do Desfazer e Refazer passa a D-0077: o ID D9 já era do commit `9c19594`. Três decisões que só estavam neste changelog entram no `AGENTS.md` (D-0079 a D-0081), com as quatro desta auditoria (D-0082 a D-0085). O `AGENTS.md` §13 ganha «Pendentes» e a legenda dos formatos antigos. As duas citações «desde a D9» passam a nomear o commit.
 - **Idioma em três zonas e «User» de propósito (F-0004).** O `AGENTS.md` §2.1 separa documentação, interface e código, e declara o público da interface. «User» fica de propósito: é o rótulo padrão do primeiro campo, configurável no Visual Builder. A linha antiga do glossário punha «User» na coluna «Evitar».
 - **O agente testa no navegador o que muda (F-0018).** O `AGENTS.md` §10 proibia o agente de abrir o navegador, e o padrão valida um projeto de um arquivo só abrindo-o. Agora o agente testa o que a mudança toca (D-0084). A prova de vida do Export User continua manual, antes de cada versão.
 - **Comentários do `validate.sh` em inglês (F-0029, em parte).** O código fica em inglês, e os comentários do `validate.sh` estavam em português, com formas de Portugal («ficheiro», «por defeito»). As mensagens que o script mostra continuam em português. Os comentários do HTML ficam em «Pendentes» (D-0085).
@@ -1240,7 +1240,7 @@ Versão de correção, originada de quatro auditorias independentes sobre a V25.
 
 ### Validação da release
 
-**Prova de vida dos dois exports — executada sobre o estado final (D63, completada na D64).** O `agents.md §12` torna-a obrigatória antes de fechar uma release. Na publicação da V26 foi conscientemente saltada, e a pendência ficou aberta enquanto entraram mais correções, várias delas em código. Corrida agora sobre o estado do commit `8708455`, com o artefato gerado pelo **botão Export da própria aplicação** — nunca com o `capture-engine.html` de desenvolvimento, como o procedimento exige.
+**Prova de vida dos dois exports — executada sobre o estado final (D63, completada na D64).** O `agents.md §12` torna-a obrigatória antes de fechar uma release. Na publicação da V26 foi conscientemente saltada, e a pendência ficou aberta enquanto entraram mais correções, várias delas em código. Corrida agora sobre o estado do commit `b720aec`, com o artefato gerado pelo **botão Export da própria aplicação** — nunca com o `capture-engine.html` de desenvolvimento, como o procedimento exige.
 
 | Passo | Resultado |
 |---|---|
@@ -1330,7 +1330,7 @@ O protocolo de version bump tem 5.318 caracteres, passo 0 obrigatório com `grep
 
 **Nenhuma das seis auditorias o apanhou** — e não por descuido delas: todas auditaram o projeto contra os seus próprios documentos declarados, e o que não está escrito não é procurado. Foi preciso o proprietário abrir a página de tags do GitHub e ver que a última era a `v25`.
 
-Criadas e enviadas `v26` (em `f788f3e`, o bump V25→V26) e `v27` (em `50f74c0`), seguindo a convenção existente — verifiquei que as v18–v25 são leves, não anotadas, e criei leves. O passo fica agora escrito no `§12`, com a verificação no remoto. **É o melhor exemplo desta versão de que a lacuna perigosa não é o passo mal executado, é o passo que não está escrito.**
+Criadas e enviadas `v26` (em `30e342e`, o bump V25→V26) e `v27` (em `4a4809b`), seguindo a convenção existente — verifiquei que as v18–v25 são leves, não anotadas, e criei leves. O passo fica agora escrito no `§12`, com a verificação no remoto. **É o melhor exemplo desta versão de que a lacuna perigosa não é o passo mal executado, é o passo que não está escrito.**
 
 **Quatro achados da sexta auditoria, todos sobre o texto desta própria ronda (D72):** nenhum toca no produto. A auditoria reproduziu ao byte tudo o que era mensurável — os dois pontos fixos do Quine, o Export User, as contagens do bump — e o que sobrou foram imprecisões na forma como descrevi o que fiz.
 
@@ -1442,7 +1442,7 @@ A procura passou a ser feita **na linha que enumera as afordâncias** («botões
 **Documentação — três divergências que a D30 não apanhou (D42):**
 
 - **`agents.md §4` e `§7`, `createSession()`** — ambas diziam «Apenas em `init()` e `ensureSession()`». O `init()` **não** o chama: a única chamada está em `ensureSession()`. A afirmação contradizia a própria `§4`, que descreve o arranque como estado pristine **sem sessão criada**.
-- **`agents.md §14`** — o cabeçalho do diagnóstico de quota ainda dizia «capturas desaparecem ao reabrir **sem aviso na UI**». A D30 corrigiu a afirmação equivalente na `§6` e não viu esta. A interface avisa desde a correção D9 (commit `a5656f5`), com o banner vermelho.
+- **`agents.md §14`** — o cabeçalho do diagnóstico de quota ainda dizia «capturas desaparecem ao reabrir **sem aviso na UI**». A D30 corrigiu a afirmação equivalente na `§6` e não viu esta. A interface avisa desde a correção D9 (commit `9c19594`), com o banner vermelho.
 - **`agents.md §6`** — dizia que itens na lixeira «**não têm** campo `order`». Têm: `delImg`/`delDoc` fazem `splice` e acrescentam `removedAt`, sem apagar o `order`. O que é verdade é que a lixeira **ordena por `removedAt`** e ignora aquele valor.
 
 **`README §5.5` — botão de apagar definitivo que nunca existiu (D43):** a tabela da Lixeira documentava «Apagar definitivamente · Dentro do modal do item → botão de apagar permanente». Verificado no navegador: o modal de um item na lixeira tem exatamente três botões — `Fechar`, `Restaurar` e `Download`. Não há apagar permanente em lado nenhum da interface. Linha removida e substituída por uma nota a declarar as duas únicas vias de saída da lixeira: restauração ou expiração da sessão.
@@ -1533,7 +1533,7 @@ Neutralizado com `\x3C` no lugar do `<`, nas duas formas (abertura e fecho). Esc
 
 **Documentação — cinco afirmações do `agents.md` que o código contradizia (D30):** as duas auditorias convergiram no mesmo padrão: o defeito dominante deste repositório não é código errado, é documentação que afirma comportamento inexistente. Como o projeto instrui agentes a tratar o `agents.md` como fonte de verdade («Leia a Seção 0 e a Seção 1 antes de qualquer outra coisa»), cada afirmação falsa é uma instrução de manutenção defeituosa — capaz de levar um agente a «corrigir» código correto para o alinhar com doc errada. Todas as cinco foram verificadas contra o código antes de reescritas; cada correção registra o que se afirmava antes, para que a deriva fique rastreável.
 
-- **§6, esgotamento de quota:** dizia que «a aplicação falha silenciosamente na interface». O banner existe desde a correção D9 (commit `a5656f5`), é injetado em runtime por `showQuotaBanner()` a partir de `idbTx`/`idbDelBatch`, e a `§2.2` do próprio documento já o listava no z-index `99999`. Contradizia o `README §8` e a si mesma.
+- **§6, esgotamento de quota:** dizia que «a aplicação falha silenciosamente na interface». O banner existe desde a correção D9 (commit `9c19594`), é injetado em runtime por `showQuotaBanner()` a partir de `idbTx`/`idbDelBatch`, e a `§2.2` do próprio documento já o listava no z-index `99999`. Contradizia o `README §8` e a si mesma.
 - **§7, `capturePristine()`:** dizia «Apenas em `exportFile()`». É chamada uma vez em `boot()`; o `exportFile` apenas lê `PRISTINE_HTML`. O diagrama do `README §13` sempre esteve correto.
 - **§6, campo `exported`:** dizia que «passa a `true` quando `exportFile()` é chamado». A string ocorre **uma única vez** no arquivo, em `createSession()`, com valor `false`. Nunca houve lado de gravação.
 - **§7, `pointercancel`:** dizia «repõe o item na posição original sem persistir alterações». Está registrado com o mesmo handler do `pointerup`. Só é verdade para gestos que nunca ativaram o arrasto; num arrasto ativo, persiste a nova ordem com `idbPut`. Documentados agora os dois ramos.
