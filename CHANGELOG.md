@@ -17,6 +17,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Corrigido
 
+- **A "Limpeza automática" do Visual Builder diz que conta o tempo sem uso.** O texto dizia "sessões mais antigas", mas a limpeza apaga a sessão pela última mudança: uma sessão antiga, mexida ontem, fica. O README já dizia "sem uso". A descrição passa também do infinitivo para a terceira pessoa, como as outras.
 - **Os círculos de cor do Visual Builder mostram o foco do teclado.** O seletor de cor fica invisível dentro do círculo, e o Tab chegava a ele sem nada à vista (WCAG 2.2, critério 2.4.7). Agora o círculo ganha o contorno de foco dos outros controles. (F-0270)
   - Teste do `fluxos.py` nos 4 navegadores.
 
