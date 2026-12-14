@@ -513,7 +513,7 @@ cadeia: Administração
 fila: Exportação
   PDF | em JS puro | ícone=file
   ZIP | em JS puro | ícone=file-archive
-  Quine | autocópia | ícone=copy-plus | destaque
+  Quine | autocópia | ícone=copy-plus
 liga: TOKEN_* -> Quine
 -->
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/architecture-components-dark.svg"><img src="docs/images/architecture-components.svg" alt="Componentes: Sessões, Captura, Removidos, Reordenação, Anotação e Texto gravam no IndexedDB; o Visual Builder edita os TOKEN_* do Quine."></picture>

@@ -4,6 +4,12 @@ As versões do projeto, da mais nova para a mais antiga.
 
 Cada entrada diz o que mudou, por que mudou e o impacto real.
 
+## [Unreleased]
+
+### Modificado
+
+- **Nos diagramas da Arquitetura, o laranja fica só no Download do fluxo do Quine.** O bloco Quine perde a borda laranja nos componentes e no ciclo de vida. As setas e o painel do ciclo de vida passam ao cinza. Segue a decisão D-0077 do repositório de referência. Pedido do dono.
+
 ## [29.15.0] - 2026-12-01
 
 As abas do Visual Builder ganham os nomes da tela principal, e os textos dizem o que cada ajuste faz. O nome de outro projeto do autor sai do changelog e de todo o histórico.

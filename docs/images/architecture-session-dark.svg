@@ -6,8 +6,8 @@
 <text x="124" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">nada gravado</text>
 <path d="M37 152 L52 152" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <polygon points="52 152 46 148.5 46 155.5" fill="#9a9a9a"/>
-<rect x="293" y="62" width="242" height="180" rx="12" fill="#13171f" stroke="#e86b2e" stroke-width="1"/>
-<text x="309" y="87" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#e86b2e" text-anchor="start">Ativa</text>
+<rect x="293" y="62" width="242" height="180" rx="12" fill="#13171f"/>
+<text x="309" y="87" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#9a9a9a" text-anchor="start">Ativa</text>
 <rect x="345" y="98" width="130" height="44" rx="8" fill="#1c2129"/>
 <g transform="translate(362.9 112) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></g>
 <text x="384.9" y="125" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">Editando</text>
@@ -20,9 +20,9 @@
 <path d="M449 182 L449 142" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
 <polygon points="449 142 445.5 148 452.5 148" fill="#9a9a9a"/>
 <text x="457" y="167" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="start">a cada 5 s</text>
-<path d="M196 152 L293 152" fill="none" stroke="#e86b2e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-<polygon points="293 152 287 148.5 287 155.5" fill="#e86b2e"/>
-<text x="244.5" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#e86b2e" text-anchor="middle">1.ª interação</text>
+<path d="M196 152 L293 152" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="293 152 287 148.5 287 155.5" fill="#9a9a9a"/>
+<text x="244.5" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#9a9a9a" text-anchor="middle">1.ª interação</text>
 <rect x="683" y="124" width="139" height="56" rx="8" fill="#1c2129"/>
 <g transform="translate(705.2 134) scale(0.6667)" fill="none" stroke="#e4e4e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#e4e4e4"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g>
 <text x="727.2" y="147" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#e4e4e4" text-anchor="start">Histórico</text>
