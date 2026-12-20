@@ -8,6 +8,7 @@ Cada entrada diz o que mudou, por que mudou e o impacto real.
 
 ### Modificado
 
+- **O branco do logo é o `#e4e4e4` em todo lugar.** No tema escuro, o logo da barra do topo, o favicon, o cartão de Download e os ícones do app usam a cor do texto. É o mesmo branco do Workpad Engine e do Calendar Engine. O logo da barra era `#ffffff`, e os ícones do app eram `#fafafa`.
 - **Nos diagramas da Arquitetura, o laranja fica só no Download do fluxo do Quine.** O bloco Quine perde a borda laranja nos componentes e no ciclo de vida. As setas e o painel do ciclo de vida passam ao cinza. Segue a decisão D-0077 do repositório de referência. Pedido do dono.
 
 ## [29.15.0] - 2026-12-01
