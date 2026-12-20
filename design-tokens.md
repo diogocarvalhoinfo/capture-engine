@@ -500,7 +500,7 @@ O Editar, o Download e o Restaurar do visualizador têm a mesma largura, 120 px.
 
 ## 10. Responsividade
 
-A interface tem dois cortes principais de largura, em `rem` (D-0082). Há ainda `width <= 48rem` (768px) e `(height <= 43.75rem) and (width >= 56.3125rem)`, para telas baixas: um modo compacto da barra lateral, só abaixo de 700px de altura. Em uma tela de 1920 × 1080, o Windows a 125% deixa cerca de 1536 × 777, e a barra fica no tamanho normal. A 150% (cerca de 1280 × 633), ela comprime: cerca de 14px entre as seções e textos de 12px.
+A interface tem dois cortes principais de largura, em `rem` (D-0082). Há ainda `width <= 48rem` (768px) e `(height <= 40rem) and (width >= 56.3125rem)`, para telas baixas: um modo compacto da barra lateral, só com 640px de altura ou menos. Em uma tela de 1920 × 1080, o Windows a 125% deixa cerca de 1536 × 777, ou menos com a barra de favoritos. Nos dois casos, a barra fica no tamanho normal. A 150% (cerca de 1280 × 633), ela comprime: cerca de 14px entre as seções e textos de 12px.
 
 O corte `height <= 50rem` (800px) diminui a dica das zonas vazias: o ícone passa de 48px a 40px e o texto de `--text-sm` a `--text-control`. Não é um modo compacto: não muda nada da barra lateral.
 
